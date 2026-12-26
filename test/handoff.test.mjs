@@ -6,6 +6,9 @@ import { spawnSync } from 'node:child_process';
 import { base, format, json, scratch, sha } from '../lib/common.mjs';
 import { readReview, makeReview, verifyReview } from '../lib/handoff.mjs';
 import { freeze } from '../scripts/build.mjs';
+import { compareLinks, contrast } from '../lib/links.mjs';
+import { loadGuide, parseGuide } from '../lib/read.mjs';
+import { rowsOf } from '../lib/compare.mjs';
 
 const docs=join(base,'docs');
 const fixture=join(base,'handoff');
@@ -160,4 +163,38 @@ test('CLI requires an explicit pin and sender digest, rejects a second output fl
   const ok=cli('--digest',props.digest);
   assert.equal(ok.status,0,ok.stderr);
   assert.equal(JSON.parse(ok.stdout).verified,true);
+});
+
+test('two apparent fixes pass the figure test but only one preserves every download',async()=>{
+  for(const [folder,negative,source,good,approved,entry,check,place,links] of [
+    ['sample','definitions-edited.md','references-swapped.md','references-approved.md','approved.md',
+      'tram.json','tram-ids.json',37,5],
+    ['docs','definitions-edited.md','submission.md','proposed.md','field-guide.md',
+      'review.json','example-ids.json',31,4]
+  ]){
+    const path=name=>join(base,folder,name);
+    const plates=rowsOf(loadGuide(path(approved)));
+    const comparison=contrast(path(source),path(good),path(negative),{plates});
+    assert.equal(comparison.links.length,links);
+    const changed=comparison.links.filter(x=>x.moved);
+    assert.deepEqual(changed.map(x=>x.line),[place,place]);
+    assert.equal(changed[0].before,changed[1].after);
+    assert.equal(changed[1].before,changed[0].after);
+    const props={file:join(fixture,entry),candidate:path(source),...json(join(fixture,check))};
+    const exact=await verifyReview({...props,proposal:path(good)});
+    assert.equal(exact.proposalChecked,true);
+    assert.equal(exact.proposalSha256,comparison.proposal);
+    await assert.rejects(verifyReview({...props,proposal:path(negative)}),
+      new RegExp('Figures match, but 2 ordinary link destinations changed at L'+place));
+  }
+});
+
+test('no guessed correspondence when ordinary links were added or reordered',()=>{
+  const g=text=>parseGuide('## Example\n'+text,()=>({}));
+  const original=g('[A](a) [B](b)');
+  assert.equal(compareLinks(original,g('[B](b) [A](a)')),null);
+  assert.equal(compareLinks(original,g('[A](a)')),null);
+  assert.equal(compareLinks(original,g('[A](a) [B][two]\n\n[two]: b')),null);
+  const changed=compareLinks(original,g('[A](b) [B](b)'));
+  assert.deepEqual(changed.map(x=>x.moved),[true,false]);
 });

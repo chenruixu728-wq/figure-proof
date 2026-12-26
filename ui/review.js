@@ -62,6 +62,8 @@
       '试着给文档补一句话，或只对调两张图的内容。看看哪一项检查发生变化。'));
     set('stamp',t('Knolo V5 · ','Knolo V5 · ')+cut(data.pin.sha256,12));
     set('choose',t('Check my files…','核对本地文件…'));
+    $('compare').hidden=!data.alternatives;
+    set('compare',t('What if I edit the definitions? →','直接改定义会怎样？→'));
     $('choose').setAttribute('aria-pressed',String(mode==='mine'));
     const editions=$('editions');
     editions.hidden=saved.length===1;
@@ -108,6 +110,38 @@
         data.name==='tram'?'tram.json':'review.json',unpack(data.bundle),'application/json'),'primary')
     ];
     showDialog(t('What did Knolo verify?','Knolo 验证了什么？'),stack);
+  }
+  function compareFixes(){
+    const info=data.alternatives;
+    if(!info)return;
+    const count=info.links.filter(x=>x.moved).length;
+    const lineNumbers=info.lines.map(i=>'L'+i).join(', ');
+    const both=el('div',null,'both');
+    const card=(tone,title,outcome)=>{
+      const c=el('article',null,tone);
+      c.append(el('h3',title),el('strong',info.figures+' / '+info.figures+t(' figures match',' 张图均匹配')),el('span',outcome));
+      both.append(c);
+    };
+    card('pass',t('Change the image labels','改图片标签'),t('All '+info.links.length+' links preserved',info.links.length+' 个链接全部保留'));
+    card('issue',t('Change the definitions','改共享定义'),t(count+' links now lead elsewhere',count+' 个链接改指别处'));
+    const table=el('table',null,'link-table'),head=el('thead'),body=el('tbody');
+    const tr=el('tr');
+    for(const s of [t('Download link','下载链接'),t('Original & proposed','原稿与建议稿'),t('Edited definitions','改定义的版本')]){
+      const th=el('th',s);th.scope='col';tr.append(th);
+    }
+    head.append(tr);table.append(head,body);
+    for(const row of info.links){
+      const r=el('tr'),name=el('th',row.name);
+      name.scope='row';name.append(el('small','L'+row.line));
+      const after=el('td',row.after,row.moved?'issue':'');
+      if(row.moved)after.append(el('small',t('Changed at L','改动位置 L')+row.definition));
+      r.append(name,el('td',row.before,row.moved?'pass':''),after);body.append(r);
+    }
+    const lead=el('p',t('Both edits make every illustration look right. Follow the text links at the end of the submitted document.',
+      '两种改法都能把插图放对。再看看文末供读者下载的文字链接。'));
+    const note=el('p',t('Editing '+lineNumbers+' also redirects the two highlighted downloads. Figureproof changes only the labels at the image sites and rechecks the other links.',
+      '改动 '+lineNumbers+' 的定义会同时改变两处高亮下载链接。建议稿只改图片引用的标签，改完再逐一核对其余链接。'),'verdictNote');
+    showDialog(t('Same figures. Different downloads.','图片放对了，下载链接呢？'),[lead,both,table,note]);
   }
   function plate(title,asset,color,desc) {
     const f=el('figure'),tag=el('figcaption',null,color);
@@ -185,20 +219,23 @@
       return;
     }
     const {doc,valid,changed,kind}=report;
-    const exact=!changed.length&&kind!=='unknown';
+    const exact=!changed.length&&(kind==='draft'||kind==='fixed');
     set('checkStatus',exact?t('Same files','同一版文件'):t('Hold','暂缓'));
     $('checkStatus').className='tag '+(exact?'pass':'issue');
     $('checks').replaceChildren(
       check('record',t('2 Knolo receipts','2 份 Knolo 查询回执'),
         t('Verified at export. '+data.proof.sheet.count+' binding records and '+data.proof.desk.count+' guidance records.',
           '导出时已核验。共 '+data.proof.sheet.count+' 条插图记录及 '+data.proof.desk.count+' 条操作说明。')),
-      check(kind==='unknown'?'issue':'pass',t('Markdown','文档内容'),
-        (kind==='draft'?t('Submitted copy','匹配原稿'):kind==='fixed'?t('Proposed copy','匹配建议稿'):t('Unknown version','未知版本'))+' · '+cut(doc,12)),
+      check(kind==='unknown'||kind==='other'?'issue':'pass',t('Markdown','文档内容'),
+        (kind==='draft'?t('Submitted copy','匹配原稿'):kind==='fixed'?t('Proposed copy','匹配建议稿'):kind==='other'?t('Edited definitions','修改过共享定义'):t('Unknown version','未知版本'))+' · '+cut(doc,12)),
       check(changed.length?'issue':'pass',valid+' / '+data.assets.length+t(' files unchanged',' 个图片文件未变'),
         changed.length?t('Check ','请检查 ')+changed.slice(0,4).join(', ')+(changed.length>4?'…':''):
           t('Each recorded filename has the expected bytes.','逐一按文件名核对，图片内容一致。'))
     );
-    if(kind==='unknown')result('issue',t('This text changed after review.','文档已在复核后变化。'),
+    if(kind==='other')result('issue',t('Two downloads lead elsewhere.','两个下载链接指向了别处。'),
+      t('This is the example that edits shared definitions. Compare the two fixes under the recorded images.',
+        '这份文档改了共享定义。点击存档图片下的「直接改定义会怎样」查看两种结果。'));
+    else if(kind==='unknown')result('issue',t('This text changed after review.','文档已在复核后变化。'),
       t('The recorded edits use precise positions. Request another review before applying them.','修改依据的是原稿中的具体位置。请重新审图，再应用新的修改建议。'));
     else if(report.regressions.length){
       const lines=report.regressions.map(n=>'L'+n).join(', ');
@@ -244,7 +281,8 @@
       }
       const changed=snapshot.assets.filter(x=>images.get(x.name)!==x.sha256).map(x=>x.name);
       if(seq!==turn)return;
-      const kind=doc===snapshot.submitted?'draft':doc===snapshot.proposed?'fixed':'unknown';
+      const kind=doc===snapshot.submitted?'draft':doc===snapshot.proposed?'fixed':
+        doc===snapshot.alternatives?.alternative?'other':'unknown';
       // Only infer the effect of a patch on the exact reviewed source.
       // The picker checks basenames and bytes, never folder placement.
       const regressions=[];
@@ -296,6 +334,7 @@
   $('language').onclick=()=>{lang=lang==='en'?'zh':'en';paint()};
   $('inspect').onclick=$('evidence').onclick=evidence;
   $('choose').onclick=choose;
+  $('compare').onclick=compareFixes;
   $('download').onclick=()=>{
     if(report?.kind==='draft'&&!report.changed.length)
       save('figureproof-proposed.md',encode(data.copy),'text/markdown;charset=utf-8');

@@ -17,7 +17,7 @@ const items=[
 ];
 const verdict={
   draft:/still fits|仍适用/,fixed:/is the proposed|与建议稿一致/,
-  text:/text changed|文档已/,swap:/undo a fix|把已放对/,changed:/image files changed|图片文件发生/
+  other:/Two downloads|两个下载链接/,text:/text changed|文档已/,swap:/undo a fix|把已放对/,changed:/image files changed|图片文件发生/
 };
 const widths=[320,390,540,768,900,1050,1280,1440];
 mkdirSync(screenshots,{recursive:true});
@@ -81,6 +81,13 @@ mkdirSync(screenshots,{recursive:true});
           assert.match(await loc('#actionName').innerText(),/L21/);
           await loc('#pair button').last().click();await geometry('enlarge');
           assert.equal(await loc('#body img').count(),1);await page.keyboard.press('Escape');
+          await click('#compare');await geometry('definitions');
+          assert.equal(await loc('#body td.issue').count(),2);
+          assert.equal(await loc('#body tbody tr').count(),item.images.length);
+          if((lang==='en'&&width===1440)||(lang==='zh'&&width===390)){
+            await page.screenshot({path:join(screenshots,'downloads-'+item.edition+'-'+lang+'.png')});
+          }
+          await click('#close');
           await click('#evidence');await geometry('trace');
           const evidence=await loc('#body').innerText();
           const ids=await loc('#ids').textContent();
@@ -122,6 +129,7 @@ mkdirSync(screenshots,{recursive:true});
       const changed=item.images.map((name,i)=>file(name,i===0?Buffer.from('changed'):read(name)));
       await test(fromRoot(item.source),changed,'changed');
       await test(file(item.source,Buffer.concat([read(item.source),Buffer.from('\nEdited.\n')])),paths,'text');
+      await test(fromRoot(item.proposed.replace(/[^/]+$/,'definitions-edited.md')),paths,'other');
       await test(fromRoot(item.proposed),paths,'fixed');
       await page.evaluate(()=>{
         document.querySelector('#choose').click();
@@ -139,6 +147,7 @@ mkdirSync(screenshots,{recursive:true});
     if(process.argv[2]){
       await go(resolve(process.argv[2]));await expect('draft');
       assert.equal(await loc('#editions').isVisible(),false);
+      assert.equal(await loc('#compare').isVisible(),false);
       await click('[data-mode=swap]');await expect('swap');
     }
     assert.deepEqual(errors,[]);

@@ -33,6 +33,9 @@ try {
   need(readFileSync(other).equals(readFileSync(join(input,'proposed.md'))),'Different proposal');
   console.log('Replayed both Knolo lookups. Verified proposal changes at lines '+check.changes.join(' and ')+'.');
   console.log('All four ordinary links and definitions survived. The submitted prose edit also survived.');
+  const near=join(home,'definitions-edited.md');
+  cpSync(join(input,'definitions-edited.md'),near);
+  await fail({...props,proposal:near},/2 ordinary link destinations changed at L31/);
   const bytes=readFileSync(props.candidate);
   writeFileSync(props.candidate,Buffer.concat([bytes,Buffer.from('One more line.\n')]));
   await fail(props,/submitted Markdown differs/);

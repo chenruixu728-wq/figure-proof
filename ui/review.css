@@ -74,7 +74,10 @@ figcaption.record,.tag.record,.record .checkIcon{background:var(--blue);color:va
 #diff{font:600 17px/1.5 var(--mono)}
 #diff del,#diff ins{border-radius:5px;padding:3px 7px;text-decoration:none}
 #diff del{background:var(--red);color:var(--rust)}#diff ins{background:var(--pale);color:var(--green)}
-#links{max-width:46%;font-size:13px;color:var(--muted);text-align:right}
+.linkinfo{max-width:46%;text-align:right}
+#links{font-size:13px;color:var(--muted)}
+#compare{color:var(--indigo);background:none;padding:3px 0;min-height:30px;font-size:13px;border:none}
+#compare:hover{text-decoration:underline}
 aside{width:31%;min-width:290px;padding:22px 22px 18px;display:flex;flex-direction:column}
 aside .topline{margin-bottom:2px}
 aside h2{font-size:18px}
@@ -113,7 +116,7 @@ dialog::backdrop{background:#0e243798}
   .wrap{width:96%}.brand small{display:none}.bar,.headline,.control,.topline,.result,footer,.modal-top,.relink{gap:11px}
   .headline{margin-block:19px 14px}.comparison,aside{padding:17px}.layout{gap:12px}
   #modes button,#choose{padding:7px 10px;font-size:13px}.check{padding:13px 0;gap:10px}
-  .pair{gap:9px}#links{max-width:45%}.path,figcaption{padding:8px 9px}.result{padding:15px 18px}
+  .pair{gap:9px}.linkinfo{max-width:45%}.path,figcaption{padding:8px 9px}.result{padding:15px 18px}
 }
 @media(max-width:880px){
   main.wrap{display:flex;flex-direction:column}
@@ -135,9 +138,35 @@ dialog::backdrop{background:#0e243798}
   #counter{justify-content:flex-start;flex-shrink:1;gap:6px;max-width:100%}#counter button{padding:6px 10px;min-height:31px}
   .pair{gap:6px}figcaption{flex-flow:column;align-items:flex-start;gap:2px;font-size:12px;padding:7px}
   figcaption code,.path{font-size:11px}.path{padding:7px}.caption{font-size:13px;margin:10px 0 12px}.relink{gap:7px}
-  #diff{font-size:14px}#diff del,#diff ins{padding:2px 5px}#links{max-width:100%;text-align:left;font-size:12px}
+  #diff{font-size:14px}#diff del,#diff ins{padding:2px 5px}.linkinfo{max-width:100%;text-align:left}#links{font-size:12px}
   .checks{display:block}.check{flex-direction:row;gap:10px;padding:10px 0}.checkIcon{height:26px}.check h3{font-size:14px}
   .check p{font-size:13px}.result h2,.comparison h2{font-size:19px}#download,#evidence{width:100%}
   footer{display:block}footer p{max-width:100%;margin-bottom:7px}#body pre{font-size:12px;padding:10px}
+}
+.both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 23px}
+.both article{border-radius:10px;padding:14px 16px}
+.both .issue{background:var(--red);color:var(--rust)}
+.both .pass{background:var(--pale);color:var(--green)}
+#body .both h3{margin:0 0 10px;font-size:16px}
+.both strong{display:block;font-size:20px;line-height:1.3;letter-spacing:-.5px}
+.both span{font-size:14px;font-weight:500;display:block;margin-top:4px}
+#body .link-table{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:1.4;font-size:14px;margin:10px 0 18px}
+.link-table th,.link-table td{text-align:left;overflow-wrap:anywhere;padding:11px 12px;vertical-align:middle}
+.link-table th{width:30%;font-size:14px;font-weight:600}
+.link-table thead th{background:var(--soft);font-size:13px}
+.link-table td{font:13px/1.4 var(--mono)}
+.link-table tr>*+*{border-left:1px solid var(--line)}
+.link-table tbody tr>*{border-top:1px solid var(--line)}
+.link-table td.issue{color:var(--rust);background:var(--red);font-weight:600}
+.link-table td.pass{color:var(--green);background:var(--pale);font-weight:600}
+.link-table small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+#body p.verdictNote{border-left:3px solid #da8357;padding-left:13px;color:var(--ink);font-size:14px;line-height:1.5}
+@media(max-width:600px){
+ .both{gap:7px;margin:13px 0}.both article{padding:10px 9px}
+ #body .both h3,.both span{font-size:12px}
+ .both strong{font-size:16px}
+ .link-table th,.link-table td,.link-table thead th{padding:7px 5px;font-size:12px}
+ .link-table td{font-size:11px}
+ #body p.verdictNote{font-size:13px;padding-left:9px}
 }
 @media print{header,.control,footer,#counter,#download,#evidence,dialog{display:none!important}.wrap{width:100%}.panel{box-shadow:none;break-inside:avoid}}
