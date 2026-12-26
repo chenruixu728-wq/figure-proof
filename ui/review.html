@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Figureproof · Release review</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="9" fill="#173c5c"/><path d="M6 23H14C19 23 17 13 23 13H32" stroke="#66ddc6" stroke-width="3.5"/><path d="M6 13H14C19 13 17 23 23 23H32" stroke="#ffae73" stroke-width="3.5"/><circle cx="18" cy="18" r="5" fill="white" stroke="#173c5c" stroke-width="2"/></svg>Figureproof<small id="label"></small></div>
+ <div id="editions"></div>
+ <div class="tools"><button id="inspect"></button><button id="language">中文</button></div>
+</div></header>
+<main class="wrap">
+ <div class="headline">
+  <div><h1 id="title"></h1><p id="lede"></p></div>
+  <div id="stamp"></div>
+ </div>
+ <div class="control">
+  <div id="modes"></div><button id="choose"></button>
+ </div>
+ <div class="layout">
+  <article class="panel comparison">
+   <div class="topline"><div id="figureName"><div class="overline" id="figureLabel"></div><h2 id="slot"></h2></div><div id="counter"></div></div>
+   <div class="pair" id="pair"></div>
+   <div class="caption" id="meaning"></div>
+   <div class="relink"><div><div class="overline" id="actionName"></div><div id="diff"></div></div><p id="links"></p></div>
+  </article>
+  <aside class="panel">
+   <div class="topline"><h2 id="checksHead"></h2><span id="checkStatus"></span></div>
+   <div class="checks" id="checks"></div>
+   <div id="proofBlock"><div id="proofTitle"></div><div id="ids"></div><button id="evidence"></button></div>
+  </aside>
+ </div>
+ <section class="panel result" id="verdict">
+  <div><div class="overline" id="resultLabel"></div><h2 id="result" role="status"></h2><p id="detail"></p></div>
+  <button id="download" class="primary" disabled></button>
+ </section>
+ <footer><p id="privacy"></p><span>Figureproof · Knolo V5 · Apache-2.0</span></footer>
+</main>
+<dialog id="modal"><div class="modal-top"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<noscript>Enable JavaScript for local file checks. The command-line verifier can run separately.</noscript>
+<script type="application/json" id="entries">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

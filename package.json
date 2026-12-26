@@ -14,7 +14,8 @@
     "check": "node scripts/replay.mjs",
     "verify": "node scripts/verify.mjs",
     "control": "node scripts/control.mjs",
-    "handoff": "node scripts/transfer.mjs"
+    "handoff": "node scripts/transfer.mjs",
+    "desk": "node scripts/desk.mjs"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",
