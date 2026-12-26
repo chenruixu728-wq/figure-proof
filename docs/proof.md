@@ -1,6 +1,6 @@
 # Reproduce the review
 
-[Walkthrough](../README.md) · [中文](zh.md) · [Delivered edition](../pack) · [Negative control](../control/comparison.json)
+[Walkthrough](../README.md) · [中文](zh.md) · [Delivered edition](../pack) · [Negative control](../control/comparison.json) · [Portable reviews](handoff.md)
 
 ## Verify with the official CLI
 
@@ -26,14 +26,14 @@ The [approved pin](../edition.json) is also printed here so a reviewer can compa
 | `figureproof binding` | An index and five bindings | [sheet](../pack/evidence/sheet.receipt.json) | [verify](../pack/evidence/sheet.verify.json) | [cite](../pack/evidence/sheet.cite.json) |
 | `figureproof guidance` | Three editorial decisions | [desk](../pack/evidence/desk.receipt.json) | [verify](../pack/evidence/desk.verify.json) | [cite](../pack/evidence/desk.cite.json) |
 
-For the second row, substitute `desk.receipt.json` in both commands. For a live end-to-end check, run `npm run verify` and `npm run check`. The first command compares both saved outputs with fresh CLI results. The second also makes fresh queries and writes new bundles and five review reports under `runs/replay-*/`.
+For the second row, substitute `desk.receipt.json` in both commands. For a live end-to-end check, run `npm run verify` and `npm run check`. The first command compares both saved outputs with fresh CLI results. The second also makes fresh queries and writes new bundles and six review reports under `runs/replay-*/`.
 
 ## How the decision is made
 
 1. [Freeze](../scripts/build.mjs) builds one card per figure, an index with the expected count and three guidance cards. The sample uses only the original [Harbour Lines guide](../sample/approved.md) and its local files. The box export must return exactly one skills image, zero findings and zero overrides. Each card must fit in one chunk.
 2. [Mount and read](../lib/knolo.mjs) checks the supplied digest, starts a local stdio MCP server, calls `knolo_status` and `knolo_verify`, then runs `knolo_search` twice. A fresh export uses `receipt export` with `--redact`. Each replay checks the pack identity, query, authorization, plan, result and ordered object IDs. Run IDs and wall-clock times can change. `knolo_get` supplies the exact objects used for comparison.
 3. [Decode](../lib/cards.mjs) expects one `FP1` JSON record on its own line in each retrieved chunk. The index, numbered plates and three decisions must be complete. The loose source cards are provided for inspection. A check works without them.
-4. [Compare](../lib/compare.mjs) binds each figure to a heading, its parsed alt text and the digest of the file at its current location. A possible repair requires a one-to-one permutation of distinct figures and an exact URL span for each edit. The [report](../lib/report.mjs) rechecks the proposed copy before offering it.
+4. [Compare](../lib/compare.mjs) binds each figure to a heading, its parsed alt text and the digest of the file at its current location. A possible repair requires a one-to-one permutation of distinct figures and an exact URL or reference label span for each edit. The [report](../lib/report.mjs) rechecks the proposed figures, ordinary link destinations and original definition text.
 
 ## Can a verified lookup still approve a mistake?
 
@@ -58,15 +58,20 @@ The [exhaustive run](../lib/permutations.mjs) permutes the URLs while keeping al
 
 ![Explore the 120 recorded results and their changes](orders.png)
 
-`npm test` passed all 24 tests independently on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. Offline browser checks covered English and Chinese at 320, 390, 540, 768, 960, 1280 and 1536 CSS pixels, including the downloadable proposal. The HTML is a portable view of recorded decisions. Run the CLI to check a new document.
+`npm test` passed all 45 tests on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. Offline browser checks covered English and Chinese at 320, 390, 540, 768, 960, 1280 and 1536 CSS pixels, including the downloadable proposal. Those widths cover [proof.html](../proof.html). The [handoff viewer](../handoff.html) was checked at 320, 390, 540, 768, 900, 1050, 1280 and 1440 CSS pixels. The second suite exercises two languages, two editions, four scenarios, real local file selections and byte-exact Markdown and JSON downloads. It fails on remote requests.
+
+To repeat the browser checks with a local Chrome installation and a separately installed `playwright-core` module available to Node, use `node test/browser.cjs` and `node test/desk.cjs`. Screenshots are written under `runs/screens`. Neither the review CLI nor the user-facing HTML requires Playwright.
+
+`npm run demo` rebuilds the first viewer. `npm run desk` rebuilds the second after replaying both handoffs. [The paired comparison](handoff.md#compare-two-fixes) covers an additional 120 full-reference orders and 24 orders of the illustrated manual.
 
 ## Scope
 
 - Use a trusted local directory with UTF-8 Markdown up to 2 MiB. Freeze 1–24 figures. A checked document may contain at most 64 figure references. Use one figure per unique top-level H2 and keep headings and alt text nonempty and on a single line. A new H1 ends the previous slot. Keep heading text within 100 UTF-16 code units and alt text and URLs within 180 each.
 - Use relative, case-exact file paths beneath the document directory. Supported extensions are PNG, JPG, JPEG, GIF, WebP, SVG and AVIF. Files must be nonempty and at most 16 MiB each. The HTML view embeds up to 16 MiB of unique preview data. No remote resources are fetched.
-- Use simple inline images such as `![Transfer ring](art/exchange.svg)` for automatic URL edits. The parser recognizes Markdown references and titles, but leaves those destinations to the editor if they require changes. Raw HTML image markup, multiple figures per slot, duplicate headings, missing sections, links outside the document tree, symbolic links, query strings and fragments require review. Custom Markdown dialects and dynamic templates are outside scope.
+- For URL replacement use simple untitled inline images such as `![Transfer ring](art/exchange.svg)`. For a full reference such as `![Transfer ring][transfer]`, the editor changes only the use-site label. Automatic label edits require a single line, a unique untitled definition and a plain label of 1–80 Unicode letters, marks, numbers, underscores, periods or hyphens. No automatic conversion between syntaxes. Shortcuts, collapsed references, ambiguous definitions and titled references stay manual if they would need changes.
+- Raw HTML image markup, multiple figures per slot, duplicate headings, missing sections, links outside the document tree, symbolic links, query strings and fragments require review. Custom Markdown dialects and dynamic templates are outside scope.
 - Identical pictures encoded differently have different bytes and need review. Byte comparison cannot establish image validity, accessibility, accuracy or visual quality. This is an editorial check for trusted documents. It does not sandbox untrusted content. A proposal can include the entire source, and a report can include copies of local images.
 
 ## Reuse and credits
 
-The source, text, demonstration diagrams, example editions and evidence in this repository are offered under [Apache-2.0](../LICENSE). OpenAI Codex authored the implementation, tests, original SVGs and guide for the submitting account. Installed libraries retain their own licenses. The implementation uses the published Knolo [pack workflow](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md) and [portable receipt workflow](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md).
+The source, text, demonstration diagrams, example editions and evidence in this repository are offered under [Apache-2.0](../LICENSE). OpenAI Codex authored the implementation, tests, original SVGs, guide, recording and captions for the submitting account. Installed libraries retain their own licenses. The implementation uses the published Knolo [pack workflow](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md) and [portable receipt workflow](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md).

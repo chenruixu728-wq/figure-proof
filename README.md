@@ -2,76 +2,64 @@
 
 **Five images load. A rider still misses the connection.**
 
-In this fictional tram guide, the transfer diagram shows a bridge. The diagram about the bridge shows a transfer. Every link resolves and the set of image bytes is identical. A check that stops at file existence, or even compares an unordered list of digests, passes both guides.
+The transfer map in a fictional tram guide shows a bridge. The same five files are present in the approved and submitted editions. Which two references should the editor change, and can someone else check the fix before publishing?
 
-Figureproof gives a documentation editor a second check. Freeze an approved guide into a local Knolo V5 Knowledge Image. Check each later export against the figure that belongs under each heading. A reversible repair is offered only for an unambiguous rearrangement.
+[Watch the 56-second demo](https://raw.githubusercontent.com/chenruixu728-wq/figure-proof/main/docs/walkthrough.mp4) · [Read the transcript](docs/walkthrough.md) · [Download the ZIP](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip) · [中文](docs/zh.md)
 
-[Download the offline demo](https://raw.githubusercontent.com/chenruixu728-wq/figure-proof/main/proof.html) · [ZIP with sample and CLI](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip) · [中文](docs/zh.md) · [Verification notes](docs/proof.md)
+![The white transfer ring is missing from the submitted diagram. Both files open.](docs/review.png)
 
-![The same crossing, with and without the white transfer ring. Both files load.](docs/review.png)
+## Try it offline
 
-## A one-minute walkthrough
+Extract the ZIP. Open either self-contained HTML file in a modern browser. Switch between English and Chinese at the top. Neither page needs an account, server or install.
 
-Download the ZIP, extract it and open **[proof.html](proof.html)** locally. The single file contains both languages, images and recorded results. No install, service, upload or external font is needed.
+1. In **[proof.html](proof.html)** choose **Try a bad baseline**. The submitted guide becomes its own reference. The misplaced figures now pass and both Knolo lookups still verify. A reviewer needs an independently chosen edition.
+2. In **[handoff.html](handoff.html)** choose **What if I edit the definitions?** Both repairs fix every picture. One quietly redirects two text links. Switch to **User manual**, then **Swap two files**. The old edit would now undo a correction.
 
-1. Compare the crossing under **Change lines**. Look for the white ring. **Preview changes** shows the two URL edits at lines 15 and 21. Save the proposal alongside [the submitted guide](sample/swapped.md) to resolve the relative image links.
-2. Select **Try a bad baseline**. The input stays byte-identical. A second, independently built image accepted the erroneous submission as its own reference. The two lookups verify and the wrong guide now passes. Select **Check evidence** for the two pins and receipt IDs.
-3. Select **Use reviewed baseline**, then **Mixed faults**. A remote URL, missing file and different capitalization block the repair, even though the two swapped diagrams are still identifiable.
-4. Select **Explore 120 orders**. Choose any recorded permutation of the five diagrams. Each digit identifies the figure at that position. Only 12345 matched immediately.
+![Changing two shared definitions redirects the transfer and bridge downloads. Editing the two image labels leaves every text link intact.](docs/downloads.png)
 
-## Run it locally
+## Replay the evidence
 
-Tested on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. Node and npm are required only for a live check. The initial installation fetches pinned npm dependencies. Thereafter these commands run locally.
+Tested on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. The first command installs the locked dependencies. The other commands run locally.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-npm run verify
-npm run check
-npm run control
+npm run reproduce
 npm test
 ```
 
-- `verify` remounts the delivered V5 file, replays the exported records and compares the live MCP results with the recorded object IDs.
-- `check` starts a second run, exports two fresh bundles into a new `runs/replay-*` directory, runs five named cases and checks all 120 permutations.
-- `control` verifies the two reference editions against the same Markdown. `test` includes a clean rebuild, a cross-query receipt mix-up and non-overwrite checks.
-- `npm run demo` regenerates the standalone report from the packs and sample files.
+`reproduce` verifies the [V5 edition and two native receipt bundles](pack), repeats the [bad baseline control](control/comparison.json), compares both repair strategies and checks a handoff in a fresh directory. It also tests changed prose and images. No model or remote index is involved.
 
-## Use your own guide
+| Shared-reference fixture | Possible orders | Exact repairs needed | Download targets changed by editing definitions | By editing image labels |
+| --- | ---: | ---: | ---: | ---: |
+| [Tram guide](sample/references-swapped.md) | 120 | 119 | 480 / 600 | 0 / 600 |
+| [This project's manual](docs/submission.md) | 24 | 23 | 72 / 96 | 0 / 96 |
 
-Choose a trusted, reviewed file and a separate candidate. Put one image per unique level-two heading, with nonempty alt text. Keep the image files under each Markdown file's own directory. Pass an unused output directory to `freeze`.
+Both methods restore every figure in every order. These totals count repeated link checks in two constructed examples, each with one text link per picture. [Method, measured output and limitations](docs/handoff.md#compare-two-fixes).
+
+## Review another guide
+
+Use one picture per unique level-two heading. Keep the images beneath each Markdown file's own directory. Freeze a trusted edition and record its printed SHA-256 separately. For the sample below, the expected value is [already recorded](edition.json).
 
 ```sh
 node figure.mjs freeze sample/approved.md runs/my-edition
+node figure.mjs check sample/references-swapped.md --pack runs/my-edition --pin 63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023 --preview sample/proposal.md
+node figure.mjs check sample/proposal.md --json
 ```
 
-Keep the **printed SHA-256** with the editorial approval. For the unmodified sample, the following commands use that independently recorded value. Replace it with your own when using a different edition.
+The middle command intentionally exits **1** because the original needs review. The last one uses the equivalent bundled edition and exits **0**. With your own guide, supply both `--pack` and `--pin` to every check. Use new output names.
 
-```sh
-node figure.mjs check sample/swapped.md --pack runs/my-edition --pin 63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023 --html my-review.html
-node figure.mjs check sample/swapped.md --preview sample/proposed.md
-node figure.mjs check sample/proposed.md --json
-```
+- `match` means each heading, parsed alt text and local image digest agrees. Whole sections may move.
+- `relink` means there is one unambiguous repair. Only inline URL spans or supported image labels change. A second parse rechecks every figure, every ordinary link destination and each definition.
+- `review` leaves the decision to an editor. Both `review` and `relink` exit 1. Input, verification or export errors exit **2**.
 
-The last two commands use the included edition. For a custom edition, supply both `--pack` and `--pin` every time. The first two checks intentionally exit **1** while the input still needs review. The third exits **0**. Delete nothing to retry. Choose fresh output names. **2** means the input, requested export or verification could not be completed.
+## What the receipt establishes
 
-| Decision | What the editor receives |
-| --- | --- |
-| `match` | The file contents and alt text agree under each heading. Moving a file or reordering entire sections is fine. |
-| `relink` | Exactly one placement per distinct file is possible. Only simple inline URL spans change. The proposal is parsed again and checked before delivery. |
-| `review` | No automatic edits. The report identifies missing, renamed-with-wrong-case, changed, ambiguous or unsupported material. |
+The CLI mounts a pinned Knolo V5 image through MCP. Two searches retrieve the figure bindings and editorial guidance. It reads each authorized card with `knolo_get` and checks the recorded query plan, result and object IDs. The CLI works without the loose source cards. Figureproof separately checks the local files. Choosing a trustworthy baseline and judging the meaning of a picture remain editorial decisions.
 
-The report checks byte identity, placement and alt text. It cannot tell whether the diagram is true, legible, or an approved design. See [supported Markdown and limits](docs/proof.md#scope).
+[Official CLI commands, pins and scope](docs/proof.md) · [Hand a review to another editor](docs/handoff.md) · [Source cards](pack/cards) · [Verification and citations](pack/evidence)
 
-## What Knolo contributes
-
-The review machine gets the approved bindings through an actual local MCP session. The `figureproof binding` query retrieves an index and five separate plate records. `figureproof guidance` retrieves the three editorial instructions. For each receipt we compare the plan, result and authorized object IDs, then use `knolo_get` to read those objects from the pinned mount. The check command never consults `sample/approved.md` or the loose source cards to decide a match.
-
-The reviewed [pin](pack/pin.json), [V5 image](pack/sheet.v5), [source cards](pack/cards), [portable receipts and CLI outputs](pack/evidence) and [intentionally wrong edition](control/comparison.json) are included. [See raw verify and cite commands](docs/proof.md#verify-with-the-official-cli).
-
-**Privacy.** The tool uses a temporary local home with explicit empty memory, transcript and file roots. The pack contains headings, local reference names, captions and digests. HTML exports can also include local images and proposed Markdown. Keep private source material and its exports private. The public example contains only original fictional transit diagrams and text.
+Keep private material local. An approved pack contains headings, captions, relative names and digests. The handoff HTML also includes full submitted and proposed text and local image bytes. Review only trusted files.
 
 ## License and authorship
 
-Apache-2.0. [License](LICENSE) · [Scope, reproduction and credits](docs/proof.md)
-
-Individual submission for [Knolo Open-Source Challenge #294, Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294). The account holder set the objective and authorized this public Apache-2.0 entry. OpenAI Codex developed the application, drew the original SVG diagrams in code, ran the experiments and prepared the documentation. No contest result or endorsement is implied.
+[Apache-2.0](LICENSE). Individual entry for the [Knolo Open-Source Challenge, Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294). The account holder authorized this submission. OpenAI Codex wrote the implementation, drew the original diagrams in code, ran the tests and prepared the documentation and recording. The English voiceover uses a synthetic catalog voice from OpenAI Sound.
