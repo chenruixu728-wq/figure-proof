@@ -4,13 +4,17 @@
 
 The transfer map in a fictional tram guide shows a bridge. The same five files are present in the approved and submitted editions. Which two references should the editor change, and can someone else check the fix before publishing?
 
-[Watch the 56-second demo](https://raw.githubusercontent.com/chenruixu728-wq/figure-proof/main/docs/walkthrough.mp4) · [Read the transcript](docs/walkthrough.md) · [Download the ZIP](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip) · [中文](docs/zh.md)
+[Watch the 56-second demo](https://raw.githubusercontent.com/chenruixu728-wq/figure-proof/main/docs/walkthrough.mp4) · [Read the transcript](docs/walkthrough.md) · [Download the ZIP](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip)
+
+**[Open the English workbench](https://chenruixu728-wq.github.io/figure-proof/workbench.html)** · Choose **Wrong downloads**. The illustrations are now correct, yet the transfer download still leads to a bridge. Choose **Swapped maps** and test the proposed edit. Then compare two Markdown guides of your own, entirely in your browser. The [standalone file](workbench/index.html) in the ZIP works offline.
+
+The bundled guide uses five records checked against Knolo during the build. Your own guides use a reference you choose. [What each check means and how to reproduce it](workbench/README.md).
 
 ![The white transfer ring is missing from the submitted diagram. Both files open.](docs/review.png)
 
 ## Try it offline
 
-Extract the ZIP. Open either self-contained HTML file in a modern browser. Switch between English and Chinese at the top. Neither page needs an account, server or install.
+Extract the ZIP and open `workbench/index.html` for the live comparison. Two earlier walkthroughs explain why a pin and an independent review both matter.
 
 1. In **[proof.html](proof.html)** choose **Try a bad baseline**. The submitted guide becomes its own reference. The misplaced figures now pass and both Knolo lookups still verify. A reviewer needs an independently chosen edition.
 2. In **[handoff.html](handoff.html)** choose **What if I edit the definitions?** Both repairs fix every picture. One quietly redirects two text links. Switch to **User manual**, then **Swap two files**. The old edit would now undo a correction.

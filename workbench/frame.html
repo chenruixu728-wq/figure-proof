@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Figureproof · Check a guide</title>
+<style>
+:root{--navy:#102f44;--ink:#112e43;--blue:#124ca1;--muted:#486277;--line:#cedbe1;--paper:#f6f8f7;--pale:#e8f2f6;--mint:#9decd2;--ok:#075344;--rust:#8b3a0d;--warm:#fff1df;--mono:'Cascadia Mono',Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.48 'Segoe UI',-apple-system,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+main,header,footer{max-width:1232px;width:94%;margin:auto}
+header,footer,.spread,.row,.tabs,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.spread{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+footer{font-size:.9rem;color:var(--muted);padding:16px 0 36px}
+button,input,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,select,input::file-selector-button,.picker span{min-height:44px;display:inline-flex;align-items:center;border:1px solid #839aaa;border-radius:9px;background:white;max-width:100%;font-size:1rem;font-weight:600;cursor:pointer;padding:9px 13px}
+button:hover,select:hover,input:hover::file-selector-button,.picker:hover span{background:var(--pale);border-color:var(--navy)}
+button:disabled{opacity:.45;cursor:default}
+button.action,button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:white}
+button.action:hover,button[aria-pressed=true]:hover{background:#224f6b}
+button.text{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.22em;padding-inline:5px;color:var(--blue)}
+:focus-visible,.picker:focus-within span{outline:3px solid #1752be;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:.2em}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,h4{line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,4.2vw,3.8rem);margin:3px 0 9px}
+h2{font-size:clamp(1.55rem,2.35vw,2.1rem);margin:8px 0}
+h3{font-size:1.27rem;margin:8px 0}
+h4{font-size:1.06rem;margin:8px 0}
+.brand,.tag,.token,.mono,code,pre{font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-size:1.18rem;font-weight:760;letter-spacing:-.04em}
+.brand svg{width:37px;height:37px}
+.tag{color:#486175;font-size:.79rem;letter-spacing:.07em;line-height:1.42;text-transform:uppercase;font-weight:700}
+.small,.help,small{font-size:.92rem;color:var(--muted)}
+.help{margin:9px 0}
+.intro{margin:25px 0 23px;align-items:end;gap:16px}
+.intro p{color:var(--muted);max-width:67ch}
+.tabs{gap:4px;padding:4px;border-radius:12px;background:#e1ebef}
+.tabs button{border:0;background:none}
+.tabs button[aria-pressed=true]{background:var(--navy)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:19px;align-items:start}
+.panel{padding:clamp(18px,2.2vw,30px);background:white;border:1px solid var(--line);border-radius:18px}
+.panel,.pair>*,.fields>*{min-width:0}
+#presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+#presets button{justify-content:flex-start;font-size:.95rem}
+label[for="editor"]{display:block;margin:16px 0 7px;font-weight:650}
+textarea,pre{width:100%;font: .92rem/1.5 var(--mono);background:#f6f9fa;border:1px solid var(--line);color:var(--ink);border-radius:9px;resize:vertical;padding:12px;tab-size:2}
+textarea{display:block;min-height:11rem;height:clamp(174px,27vh,335px);white-space:pre-wrap}
+pre{white-space:pre-wrap;max-height:320px;overflow-y:auto}
+.buttons{margin-top:13px}
+.fields{display:grid;gap:15px;margin:12px 0}
+.box{padding:16px;background:#f6f9fa;border-radius:12px;border:1px solid var(--line)}
+.box h3{margin:0 0 10px}.box small{display:block;margin-top:8px}.box select{width:100%;margin-top:6px}
+.picker{position:relative;display:inline-flex;color:var(--navy);max-width:100%}
+.picker input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.picker span{cursor:pointer}
+.verdict{background:var(--navy);color:white;border-radius:14px;padding:20px}
+.verdict .tag{color:var(--mint)}
+.verdict p{color:#deebf3;max-width:60ch}
+.verdict.warn{background:var(--warm);color:#713413}
+.verdict.warn p,.verdict.warn .tag{color:#763810}
+.verdict.good{background:#dbf6eb;color:#08493c}
+.verdict.good p,.verdict.good .tag{color:#155342}
+.msg:not(:empty){padding:12px 0 4px;font-weight:630;color:var(--rust)}
+.stats{padding:13px 0;display:flex;gap:8px;flex-wrap:wrap}
+.token{padding:5px 8px;border-radius:5px;color:#214a62;background:var(--pale);font-size:.82rem}
+.diff{padding:12px 0;border-top:1px solid var(--line)}
+.diff .row{margin-top:5px}
+.diff code{background:var(--pale);font-size:.92rem;max-width:100%;padding:3px 7px;border-radius:5px}
+.diff code.from{background:var(--warm);color:var(--rust)}
+.diff code.to{background:#dff5eb;color:var(--ok)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 17px}
+.pair img{display:block;border-radius:9px;width:100%;height:auto;margin-top:5px;border:1px solid var(--line);background:#f7f6ec}
+.pair figcaption{color:var(--muted);font-size:.91rem;font-weight:620}
+#filesOut{padding:4px 0 10px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-size:1rem;cursor:pointer;font-weight:670;padding:4px 0}
+details p{max-width:85ch;margin:7px 0;font-size:.96rem}
+details code{font-size:.86rem;user-select:all}
+#evidence{margin-top:20px;padding-top:17px}
+#evidence summary{font-size:1.15rem;letter-spacing:-.02em}
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:14px 0}
+.proofs section{padding:17px;background:white;border:1px solid var(--line);border-radius:13px;min-width:0}
+.ok{color:var(--ok);font-weight:650}
+.warnText{color:var(--rust);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:900px){.workspace,.proofs{grid-template-columns:1fr}.intro{margin:19px 0}.workspace{gap:14px}.panel{padding:19px}.intro p{max-width:none}.tabs{width:100%}.tabs button{flex:1;justify-content:center}.panel .buttons button{font-size:.96rem}}
+@media(max-width:560px){header{padding:12px 0}body{font-size:16px}main,header,footer{width:92%}.brand{font-size:1.07rem}.brand svg{width:31px;height:31px}.panel{padding:15px;border-radius:15px}.intro{gap:12px}.verdict{padding:16px}.tag{font-size:.75rem}.tabs button,.row button,button,select,.picker span{font-size:.94rem;padding:8px 10px}#presets button{font-size:.9rem}.fields .box{padding:12px}textarea{height:155px;min-height:122px;font-size:.85rem}.small,.help{font-size:.9rem}.pair{gap:6px}#introTag{display:none}.proofs{gap:10px}.row,.buttons{gap:7px}.spread .small{margin:0}.pair figcaption{font-size:.86rem}}
+@media(max-width:360px){#presets button{font-size:.86rem;padding:8px}.pair{grid-template-columns:1fr}.tabs button{font-size:.88rem}}
+@media print{.picker,.tabs,button,textarea,.buttons,#private,#sample,header,footer,body>main>details{display:none}.workspace{display:block}.panel{border:none;padding:0}.verdict{background:none;color:#123}.verdict .tag,.verdict p{color:#123}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#102f44"/><path d="M5 27H15L28 13H35" fill="none" stroke="#9decd2" stroke-width="4"/><path d="M9 9L32 32" stroke="#ff9c62" stroke-width="4"/><circle cx="21" cy="21" r="6" fill="#fff" stroke="#102f44" stroke-width="2"/></svg>Figureproof</div>
+<a href="#evidence" id="proofLink" class="small">Knolo evidence ↓</a>
+</header>
+<main>
+<div class="spread intro">
+<div><div class="tag" id="introTag">Offline workbench · Markdown</div>
+<h1>Compare two editions.</h1>
+<p id="intro">These five maps all load. Two show the wrong crossing. Can you fix them without moving the download links?</p></div>
+<div class="tabs" role="group" aria-label="Reference source">
+<button id="tram" aria-pressed="true">Tram guide</button>
+<button id="mine" aria-pressed="false">My own files</button>
+</div>
+</div>
+<noscript>Use a browser with JavaScript and Web Crypto enabled, or run the offline commands in the project README.</noscript>
+<div class="workspace">
+<section class="panel" aria-label="Input">
+<div id="sample">
+<div class="tag">01 · Pinned sample</div>
+<h2>Change the draft</h2>
+<div id="presets" role="group" aria-label="Select a starting example">
+<button data-preset="swapped">Swapped maps</button>
+<button data-preset="wrong">Wrong downloads</button>
+<button data-preset="missing">Missing file</button>
+<button data-preset="approved">Approved copy</button>
+</div>
+<label for="editor">Draft Markdown</label>
+<textarea id="editor" autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off"></textarea>
+<div class="buttons">
+<button class="action" id="compare">Check this draft</button>
+<button id="reset" class="text">Reset example</button>
+</div>
+<p class="help">Edit a reference above. Only the five bundled illustrations are available here. Remote images are never fetched.</p>
+</div>
+<div id="private" hidden>
+<div class="tag">01 · Your local copies</div>
+<h2>Choose two guides</h2>
+<p class="help">Use small copies without private files. Choose a folder to preserve paths like art/map.png. For flat paths, select the .md and its images together.</p>
+<div id="inputs" class="fields"></div>
+<div class="buttons">
+<button class="action" id="run">Compare copies</button><button class="text" id="clear">Clear both</button>
+</div>
+<p class="help">Your browser may call this an upload. The page reads the two selected guides and their referenced pictures on this device. It does not send them anywhere, display their contents as HTML, or change your files.</p>
+<details><summary>File limits and trust</summary>
+<p>Use UTF-8 Markdown with one figure per unique level-two heading and meaningful alt text. Choose the trusted version independently. Selecting the same incorrect file twice can hide a mistake.</p>
+<p>Each selection supports up to 512 files. Each guide can use up to 256 KiB of Markdown and 64 MiB of images, up to 16 MiB per image. Keep relative paths under the Markdown file’s folder. PNG, JPEG, GIF, WebP, SVG and AVIF are recognized by extension. No image decoding is attempted.</p>
+<p>The browser cannot tell whether an entry was a symbolic link. Use clean copies. Run the CLI for a filesystem check, a pinned pack, native query receipts and a separately reviewed proposal.</p>
+</details></div>
+<p id="error" class="msg" role="alert"></p>
+</section>
+<section id="output" class="panel" aria-label="Comparison">
+<div class="verdict" id="verdict" tabindex="-1">
+<div class="tag" id="method">02 · Comparing</div>
+<h2 id="decision" aria-live="polite">Reading the sample…</h2><p id="reason"></p>
+</div>
+<div class="stats" id="stats"></div>
+<div id="pictures" class="pair" hidden></div>
+<div id="findings"></div>
+<div class="buttons" id="filesOut" hidden>
+<button class="action" id="download">Save proposed .md</button><button id="apply" hidden>Test proposal</button><button id="json" class="text">Save report</button>
+</div>
+<div id="more"></div>
+</section>
+</div>
+<details id="evidence">
+<summary>How the sample uses Knolo</summary>
+<div class="proofs">
+<section><h3>Verified at build time</h3>
+<p>The builder mounts the V5 pack over MCP, repeats both searches, verifies the saved receipts, reads each card and checks every illustrated slot. The page uses the five retrieved records.</p>
+<div id="pin"></div>
+</section>
+<section><h3>Check a file from the sample</h3>
+<p>Select the original sheet.v5 or a receipt JSON from pack/evidence. This checks its exact bytes against the recorded version.</p>
+<label class="picker"><span>Choose sample files</span><input type="file" multiple id="proofFiles" accept=".v5,.json"></label><div id="digestResult" role="status"></div>
+<p>For native verification, run <code>npm run verify</code> in the project after installing the locked packages. A matching file cannot establish that a map was correct or that an editor approved it.</p>
+</section></div>
+<p>For your own copies, the first guide supplies the reference directly. The browser does not create, sign or verify a Knolo receipt for those files.</p>
+</details>
+<details><summary>How to interpret the check</summary>
+<p>Figureproof compares the bytes behind a heading and its alt text with a reference. Matching bytes do not validate a caption or the meaning of a picture. Paragraphs, styling and external link availability are outside the check.</p>
+<p>A repair needs a complete one-to-one permutation of unique images and plain, editable destinations or full reference labels. The page also checks ordinary Markdown links between the two copies. Unclear alignment or a changed target pauses the proposal.</p>
+<p>A proposal must pass another comparison while preserving link destinations and reference definitions. Its contents still come from your own Markdown. Read the diff and review any embedded content before publishing. Save a copy in the same relative location as your draft.</p>
+<p>Files are read only when you ask for a check. The page makes no requests for your data, stores no choices between visits and needs no account.</p>
+</details>
+<details><summary>Third-party licenses</summary><pre tabindex="0">@@NOTICES@@</pre></details>
+</main>
+<footer><span>Figureproof · Apache-2.0</span><span>Local comparison · No analytics</span></footer>
+<script id="snapshot" type="application/json">@@RECORD@@</script>
+<script>@@CODE@@</script>
+</body>
+</html>
