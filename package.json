@@ -9,11 +9,12 @@
     "node": ">=20.20.2"
   },
   "scripts": {
-    "test": "node --test test/guide.test.mjs test/references.test.mjs test/pack.test.mjs",
+    "test": "node --test test/guide.test.mjs test/references.test.mjs test/pack.test.mjs test/handoff.test.mjs",
     "demo": "node scripts/demo.mjs",
     "check": "node scripts/replay.mjs",
     "verify": "node scripts/verify.mjs",
-    "control": "node scripts/control.mjs"
+    "control": "node scripts/control.mjs",
+    "handoff": "node scripts/transfer.mjs"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",

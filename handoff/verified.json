@@ -1,0 +1,38 @@
+{
+  "version": "figureproof-review-v1",
+  "verified": true,
+  "pin": "5c6fb72a3d92e1b78741d164e3f0bbbaf265ef9fee31103e134b55a14c886d2a",
+  "digest": "4a5229d6bdc87795f3dbaaddb3d07cf367bc4fdd7d8577030fb04b3d9c7ca80b",
+  "source": "5737d83b69f6de198b47ab81391c23cb9c2f1d61751ba707ffca882b5ce6031d",
+  "decision": "relink",
+  "proposalSha256": "5d10503d6debb9019a2dca1f5a52560ecdbf5f7237b211be24a4ac36b9bbd023",
+  "proposalChecked": true,
+  "changes": [
+    15,
+    21
+  ],
+  "proof": {
+    "sheet": {
+      "query": "figureproof binding",
+      "count": 5,
+      "receiptId": "qr_7e8b795d2455445ca4a1f3ba",
+      "bundleSha256": "sha256-240a847e72b8a319a326ba1a13aa6c53c56edf4803f0647bda511384921f84cb",
+      "planRoot": "sha256-db9a56ad00dc5306da4e08899b4206e2d8af16c00df8d785630435b414ab7a09",
+      "resultRoot": "sha256-196050318f03619d1f457b5d3adc2d50a08fcb01b356f5a1c3b57d060fb04d1e"
+    },
+    "desk": {
+      "query": "figureproof guidance",
+      "count": 3,
+      "receiptId": "qr_31c523df88ca41c8b2ed106a",
+      "bundleSha256": "sha256-a0c5ec70d5e32c7ec6e3330005ee9f96726478b173e3f0d6a3ab36dac7222d52",
+      "planRoot": "sha256-428ab6337460e681101be66873ecdf970567e001a75a22e0b1363f6c4811cc8e",
+      "resultRoot": "sha256-ba6a69bb5a6dff165ce8e345bec3c2f327003c7959f68ad9201f22424c6a34cd"
+    }
+  },
+  "preserved": {
+    "links": 4,
+    "definitions": 4,
+    "linksSha256": "a1c70591df62b6d340ee5751b85b847a484e2c13da9d6df676a222b187690817",
+    "definitionsSha256": "d25b620364ac0b8e30a294aa6d2a74ca91cc7f26a03724950ae6a64c842a45f3"
+  }
+}
