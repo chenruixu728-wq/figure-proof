@@ -87,20 +87,173 @@ footer a{text-decoration:underline}
 @media (forced-colors:active){.try-opt[aria-pressed=true]{outline:2px solid ButtonText}.poster,.nav .zip{border:1px solid ButtonText}}
 
 .poster{isolation:isolate}
+
+html{scroll-padding-top:20px}
+a,button,summary{touch-action:manipulation}
+:root{--soft:#edf2f4;--rust:#863d12;--peach:#ffefdd;--ok:#0e6257;--bdr:#a0b5be}
+.spark{--soft:#ebefe7;--bdr:#9bb2a2}
+main{overflow-wrap:anywhere}
+button,a,summary{outline-offset:4px}
+button:disabled{cursor:not-allowed}
+.player:has(.poster:focus-visible){outline:3px solid #c35522;outline-offset:4px}
+.quick,.bar,.groupline,.actions,.record,.samples{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quick{margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid var(--line);gap:16px 32px;padding:15px 0;min-height:63px}
+.quick a{font-size:15px;font-weight:600;text-decoration:none}
+.quick a:hover{text-decoration:underline}
+.quick span{color:var(--blue);margin-right:8px}
+.try{margin-top:0;scroll-margin-top:0}
+.aux{align-items:center;margin-top:11px;row-gap:5px}
+.aux a{padding:6px 0;line-height:1.28}
+.aux .sound,.plain{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:6px 0}
+.sound[aria-pressed=true]{color:var(--blue)}
+.aux .runtime{order:-1}
+.slab{border-top:1px solid var(--line);padding:38px 0 44px;display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:4vw;align-items:start}
+.slab>*,.try>*,.side,.interp,.display,.samples>*{min-width:0}
+.slab .section-intro .note,.try .section-intro .note{font-size:14px;margin-top:20px}
+.smallcaps,.mono{font:600 13px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.smallcaps{letter-spacing:.08em;text-transform:uppercase}
+.groupline{gap:6px}
+.groupline>button,.switch,.action{font:600 15px/1.3 var(--sans);min-height:42px;border-radius:8px;padding:9px 13px;border:1px solid var(--bdr);text-align:center;background:transparent;min-width:0}
+.groupline>button:hover,.switch:hover{background:var(--tint)}
+.groupline>button[aria-pressed=true],.action,.switch[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.action:hover{background:var(--blue);color:#fff}
+.action:disabled{color:var(--muted);background:var(--soft);border-color:var(--bdr)}
+.action[disabled]:hover{color:var(--muted)}
+.footlink{font-size:14px;color:var(--blue);display:inline-block;padding:7px 0}
+.footlink+.footlink{margin-left:15px}
+.action,.switch,.footlink{touch-action:manipulation}
+.bar{justify-content:space-between}
+.bar>.smallcaps{color:var(--muted)}
+.display{padding:clamp(16px,2vw,24px);background:white;border-radius:14px;border:1px solid var(--line)}
+.display h3{color:var(--ink);font-size:22px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.5px}
+.display p{font-size:16px;line-height:1.5}
+.display .note{font-size:14px;margin-top:10px}
+.display+.display,.display+.actions,.actions+.note{margin-top:15px}
+.inline-status{padding:10px 13px;background:var(--tint);border-radius:8px;font-weight:600;font-size:15px;color:var(--accentText)}
+.inline-status.caution{color:var(--rust);background:var(--peach)}
+.inline-status:empty{display:none}
+.file-list{display:flex;flex-wrap:wrap;gap:9px;font-size:14px;margin:11px 0}
+.file-list a{color:var(--blue)}
+.soft{color:var(--muted)}
+.ref{font:500 13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.fold{margin-top:16px;border-color:var(--line)}
+.fold summary{padding:16px 0 10px;font-size:16px}
+.fold p{font-size:15px}
+.fold p+p{margin-top:9px}
+.cmd{display:block;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--dark);color:white;font:500 14px/1.7 var(--mono);padding:14px 16px;border-radius:9px;margin:12px 0}
+.cmd .dollar{color:var(--accent);user-select:none}
+summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>button:focus-visible,.quick a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:1050px){.slab{gap:3vw}.quick{gap:18px 23px}}
+@media(max-width:860px){.slab{grid-template-columns:1fr;gap:22px}.quick{gap:10px 18px;justify-content:space-between}.quick span{display:none}.section-intro p{max-width:68ch}.slab .section-intro .note,.try .section-intro .note{margin-top:10px}}
+@media(max-width:570px){.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:10px 0}.quick a{font-size:14px;line-height:1.35;text-align:center;padding:4px 7px;display:flex;min-height:40px;align-items:center;justify-content:center;text-wrap:balance}.quick a+a{border-left:1px solid var(--line)}.slab{padding:28px 0 29px;gap:18px}.actions{gap:8px}.groupline>button,.switch,.action{font-size:14px;padding:8px 11px;min-height:43px}.aux{gap:0 13px}.aux .runtime{width:auto}.aux .sound{margin-left:auto}.aux a:first-of-type{margin-left:0}.display h3{font-size:21px}.display p{font-size:15px}.footlink{font-size:14px}.smallcaps{font-size:12px}.ref{font-size:12px}.cmd{font-size:13px;padding:13px}.fold summary{font-size:15px}}
+@media(max-width:380px){.quick a{font-size:13px;padding:4px}.aux{gap:0 9px}.aux .runtime{font-size:12px}.aux .sound{font-size:12px}.groupline>button,.switch,.action{font-size:13px;padding:8px 9px}}
+@media(forced-colors:active){button[aria-pressed=true],.inline-status,.action{outline:2px solid ButtonText;outline-offset:-3px}.plain{text-decoration:underline}.inline-status.caution{border-left:5px double ButtonText}}
+.nav .try-top{padding:10px 0;color:var(--blue)}
+.nav .try-top:hover{text-decoration:underline}
+.aux .runtime{margin-right:2px}
+@media(max-width:570px){
+ .aux{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;align-items:center}
+ .aux .runtime{grid-column:1/3;grid-row:1}.aux .sound{grid-row:1;grid-column:3}
+ .aux a{justify-self:start;margin-left:0;min-height:34px;display:inline-flex;align-items:center}
+ .aux a:last-child{justify-self:end}.aux a[href="#script"]{justify-self:center}
+ .nav .try-top{font-size:14px}.nav{gap:13px}
+}
+@media(max-width:402px){.nav .dl-word{display:none}.nav .zip{min-width:58px;text-align:center}.nav{gap:12px}}
+@media(max-width:319px){.nav .try-top{font-size:12px}.nav{gap:9px}.nav .zip{min-width:51px}.wrap{width:94vw}}
+
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px;border:0;padding:0}
+@media(max-width:402px){.nav .dl-word{display:inline;position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px}}
+
+.reading-only{list-style:none;margin:0 0 22px;padding:0}
+.reading-only li{padding:10px 0;border-top:1px solid var(--line)}
+.reading-only .mono{padding-right:10px}
+
+/* Prevent an obscured set of native controls from taking keyboard focus. */
+.player:has(.poster:not([hidden])) video{visibility:hidden}
+
+.split-map{border-bottom:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding-bottom:17px;border-radius:14px 14px 0 0}
+.split-map+#result>.evidence{border-radius:0 0 14px 14px}
+figure{margin:0}
+.split-map img{max-width:100%;display:block;height:auto;border:1px solid var(--line);border-radius:8px;background:#f7f7ef}
+figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;margin-bottom:12px}
+.numbered{width:25px;height:25px;flex-shrink:0;display:grid;place-items:center;font:650 14px/1 var(--mono);border-radius:50%;background:var(--tint);color:var(--ink)}
+.split-map .mono{font:600 14px/1.35 var(--mono);text-align:center;color:var(--ok);margin-top:8px}
+.wrong,.split-map .wrong{color:var(--rust)}
+.doc-switch,.pick{margin-bottom:15px}
+.doc-switch .plain{font-size:15px}
+.stepper{display:flex;align-items:center;gap:7px}
+.stepper button{font-size:21px;line-height:1;height:42px;width:42px;display:grid;place-items:center;border:1px solid var(--bdr);border-radius:50%;background:var(--panel)}
+.stepper button:hover{background:var(--tint)}
+#placement{padding:7px 25px 7px 12px;min-height:42px;background:#f7f8fa;color:var(--ink);border:1px solid var(--bdr);border-radius:8px;font:600 15px/1.4 var(--mono);min-width:0;width:190px;max-width:100%}
+#placement:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#tiles.manual{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;align-items:stretch;background:white;border:1px solid var(--bdr);border-radius:9px;min-width:0;overflow:hidden;position:relative}
+.tile:hover{box-shadow:0 0 0 2px var(--ink)}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue);border-color:var(--blue);background:var(--tint)}
+.tile:focus-visible{outline-offset:4px}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:520/286;object-fit:cover;background:#f7f7ef}
+.tile .slot,.tile .placed{font-size:14px;font-weight:600;text-align:center;line-height:1.3;padding:10px 3px}
+.tile .slot{flex:1;display:grid;place-items:center}
+.tile .placed{background:var(--tint);color:var(--ok);font-size:13px}
+.tile.mismatch .placed{background:var(--peach);color:var(--rust)}
+.file-cover{display:grid;place-items:center;border-top:1px solid var(--line);padding:11px 3px 12px;gap:3px}
+.sheet-index{font:700 27px/1.4 var(--mono);color:var(--blue)}
+.sheet-file{font:500 12px/1.4 var(--mono);color:var(--muted);min-height:2.7em}
+.order-desk .note{margin-top:14px}
+.analysis-note{font-size:18px;line-height:1.4;font-weight:600;margin:19px 0 13px;padding-top:18px;border-top:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{color:var(--accentText);background:var(--tint);padding:12px 15px;border-radius:9px;display:grid;gap:3px}
+.metric.bad{color:var(--rust);background:var(--peach)}
+.metric span{font-size:15px}
+.metric strong{font-size:18px;line-height:1.29;letter-spacing:-.3px}
+.file-links{list-style:none;margin:6px 0 0;padding:0}
+.file-links li{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;gap:8px 15px;flex-wrap:wrap}
+.file-links strong{font-size:15px;font-weight:600}
+.file-links .mono{font-weight:500}
+.file-links .wrong{font-weight:650}
+.file-links .arrow{font-family:var(--sans);color:var(--muted)}
+.changed-code{margin-top:15px;background:var(--soft);padding:13px 15px;border-radius:8px}
+.changed-code strong{font-size:15px}
+.changed-code .ref{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);white-space:pre-wrap;color:var(--ink)}
+.all-checks h3{font-size:19px;margin:0}
+.all-checks>.bar>div{flex:1 1 250px}
+.all-checks .note{margin-top:6px}
+#checked:not(:empty),#recheck{margin-top:18px}
+#checked .inline-status,.pin-desk .tag{font-size:15px;font-family:var(--sans)}
+#cases-download{font-size:15px;margin-top:9px}
+#pins{margin-bottom:14px}
+.pin-desk .bar{margin-bottom:16px}
+.pin-desk h3{margin:4px 0 10px}
+.pin-desk.unsafe h3{color:var(--rust)}
+.receipt{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;padding-top:15px;border-top:1px solid var(--line);margin:18px 0 0}
+.receipt dt{font-size:14px;font-weight:600}
+.receipt dd{margin:0;min-width:0;padding:1px 0 3px}
+.changed{margin-top:15px}
+.proposals{font-size:15px;display:grid;gap:8px;padding:12px 0;margin-bottom:8px;border-top:1px solid var(--line)}
+@media(max-width:1150px){#tiles{gap:6px}.tile .slot{font-size:13px}.tile .placed{font-size:12px}.sheet-file{font-size:11px}}
+@media(min-width:861px) and (max-width:955px){.tile .slot{font-size:12px}.tile .placed{font-size:11px}#tiles{gap:5px}.display{padding:15px}.sheet-file{font-size:10px}}
+@media(max-width:690px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tile .slot,.tile .placed{font-size:13px}#tiles.manual{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-file{min-height:auto}.metric strong{font-size:16px}.split-map{gap:9px}.split-map figcaption{font-size:14px;gap:6px}.numbered{width:20px;height:20px;font-size:12px}}
+@media(max-width:570px){.tile .slot,.tile .placed{font-size:12px}.display.split-map{padding:14px 11px}.split-map figcaption{font-size:14px;line-height:1.3;min-height:2.65em;margin-bottom:7px}.split-map .mono{font-size:12px}.doc-switch{gap:6px}.doc-switch .plain{font-size:14px}.pick{display:block}.stepper{margin-top:9px;justify-content:space-between}.stepper button{flex-shrink:0}.stepper #placement{width:100%;min-width:0;padding:7px 6px;font-size:14px}.metrics{gap:7px}.metric{padding:11px 10px}.metric span{font-size:13px}.metric strong{font-size:16px}.file-links li{display:block}.file-links .mono{margin-top:4px;font-size:12px}.file-links .mono span{display:inline-block}.receipt{display:block}.receipt dd{margin:3px 0 9px}.pin-desk .mono{font-size:12px}.analysis-note{font-size:17px}.changed-code{padding:10px}.sheet-file{font-size:12px}.all-checks .action{width:100%}.tile .slot{padding:9px 1px}.tile .placed{padding:8px 1px}}
+@media(max-width:442px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .slot,.tile .placed{font-size:13px}.metrics{grid-template-columns:1fr}.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;justify-content:space-between}.metric strong{font-size:15px}.doc-switch .groupline{width:100%}.doc-switch .groupline button{flex:1}.doc-switch .plain{margin-left:auto}.sheet-file{min-height:2.8em}.display.order-desk{padding:15px}.order-desk .note{font-size:13px}}
+@media(max-width:360px){.sheet-file{font-size:11px}.tile .slot,.tile .placed{font-size:12px}.display.order-desk{padding:12px}.stepper #placement{font-size:13px}.stepper button{width:37px;height:37px}.split-map figcaption{font-size:13px;min-height:40px}.numbered{display:none}.split-map .mono{font-size:11px}.pin-desk .tag{font-size:14px}}
+@media(forced-colors:active){.metric,.tile,.pin-desk.unsafe h3{border:1px solid ButtonText}.tile[aria-pressed=true]{outline:3px solid ButtonText}.tile.mismatch .placed{border-top:2px dashed ButtonText}}
+
 </style>
+<noscript><style>.js-only,.try,.chapters,.poster,.quick{display:none!important}.cap{display:none!important}.player video{visibility:visible!important}</style></noscript>
 </head>
 <body class="knolo">
 <div class="wrap">
 <header>
 <div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#0d3047"/><path stroke="#84ecd0" stroke-width="4" d="M0 19H40M20 0V40"/><circle cx="20" cy="19" r="8" fill="#fff" stroke="#0d3047" stroke-width="3"/></svg> Figureproof</div>
-<nav aria-label="Project" class="nav"><a class="guide" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/figure-proof/archive/309ef13ce734998ec8e899f5bbfa7914223218f9.zip">Download ZIP ↓</a></nav>
+<nav aria-label="Project" class="nav"><a class="try-top js-only" href="#lab">Try it ↓</a><a class="guide" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/figure-proof/archive/309ef13ce734998ec8e899f5bbfa7914223218f9.zip" title="Download the project ZIP"><span class="dl-word">Download </span>ZIP ↓</a></nav>
 </header>
 <main>
 <section class="hero" aria-label="Video and chapters">
 <div>
 <div class="player">
-<video id="film" src="Figureproof.mp4" preload="metadata" controls playsinline aria-label="Figureproof English demonstration" aria-describedby="features" tabindex="0"></video>
-<button id="start" class="poster" aria-label="Play the 56-second English demo" hidden>
+<video id="film" src="Figureproof.mp4" preload="none" controls playsinline aria-label="Figureproof English demonstration" aria-describedby="features" tabindex="0"></video>
+<button id="start" class="poster" aria-describedby="features">
 <span class="eyebrow">A tram guide in review</span>
 <span class="big">Can I change<br>trains here?</span>
 <span class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2L22 12 3 22Z"/></svg></span> Play demo &nbsp;·&nbsp; 0:56</span>
@@ -109,8 +262,9 @@ footer a{text-decoration:underline}
 <g fill="#fff" stroke="#092337" stroke-width="8"><circle cx="748" cy="336" r="37"/><circle cx="748" cy="336" r="16" fill="#092337"/><circle cx="610" cy="336" r="13"/><circle cx="897" cy="336" r="13"/><circle cx="897" cy="137" r="13"/><circle cx="748" cy="452" r="13"/></g></svg>
 </button>
 </div>
-<div class="aux"><span id="features" class="runtime">English audio and captions</span><a download href="Figureproof.mp4">MP4 &nbsp;·&nbsp; 3.1 MB ↓</a><a href="#script">Transcript</a><a download href="Figureproof.en.vtt">VTT ↓</a></div>
-<div role="status" id="message" hidden class="note">Playback failed. Use the MP4 link above or download the project ZIP.</div>
+<div class="aux"><button class="sound js-only" id="quiet" aria-pressed="false">Mute video</button><span id="features" class="runtime">English voice and captions</span><a download href="Figureproof.mp4">MP4 &nbsp;·&nbsp; 3.1 MB ↓</a><a href="#script">Transcript</a><a download href="Figureproof.en.vtt">VTT ↓</a></div>
+<div role="status" id="message" hidden class="note">Playback failed. <button id="retry" class="plain" type="button">Try again</button> or use the MP4 link above.</div>
+<div id="slow" class="note" role="status" hidden>Still buffering. You can <a href="#script">read the transcript</a> or <a href="#lab">try the example below</a>.</div>
 </div>
 <div class="side">
 <div class="eyebrow">Knolo V5 · Figure review</div>
@@ -119,13 +273,104 @@ footer a{text-decoration:underline}
 <nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Bridge or transfer?<i aria-hidden="true">↗</i></button><button class="jump" data-time="20.68"><span>0:21</span>Follow the download<i aria-hidden="true">↗</i></button><button class="jump" data-time="32.2"><span>0:32</span>Test every order<i aria-hidden="true">↗</i></button><button class="jump" data-time="44.72"><span>0:45</span>Reject an outdated edit<i aria-hidden="true">↗</i></button></nav>
 </div>
 </section>
-<section class="try" aria-labelledby="experiment">
-<div class="section-intro"><div class="eyebrow">Try the tram example</div><h2 id="experiment">Which fix would you ship?</h2><p>Two pictures have traded places. Both fixes put them back. See what happens to a reader who downloads the transfer map.</p></div>
+<nav class="quick" aria-label="Explore the demo"><span class="smallcaps">Try it here</span><a href="#lab">Compare fixes ↓</a><a href="#orders">Try every order ↓</a><a href="#pin">Check the reference ↓</a></nav>
+<noscript><p class="note">The full video and transcript work without scripts. Enable JavaScript for the hands-on examples, or download the source ZIP.</p></noscript>
+<section class="try" id="lab" aria-labelledby="experiment">
+<div class="section-intro"><div class="eyebrow">01 · A shared reference</div><h2 id="experiment">Which fix would you ship?</h2><p>Two pictures have traded places. Both fixes put them back. See what happens to a reader who downloads the transfer map.</p></div>
 <div><div class="selector" role="group" aria-label="Choose a repair"><button class="try-opt" aria-pressed="true">Edit definitions</button><button class="try-opt" aria-pressed="false">Edit image labels</button></div>
+<div class="display split-map">
+ <figure><figcaption><span class="numbered">1</span> In the repaired guide</figcaption><img id="right-map" width="520" height="286" alt="Transfer diagram"><p class="mono">exchange.svg</p></figure>
+ <figure><figcaption><span class="numbered">2</span> Transfer download</figcaption><img id="actual-map" width="520" height="286" alt="Diagram linked by the text"><p class="mono" id="actual-file"></p></figure>
+</div>
+
 <div id="result" aria-live="polite" aria-atomic="true"><div class="evidence warn"><h3 class="verdict" style="margin:0">The download opens the bridge.</h3><p class="detail">The picture and its download share a definition. Swapping the paths repairs the pictures but redirects both text links.</p><div class="proofline"><span class="tag">5 / 5 pictures correct</span><span class="tag">2 links redirected</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">The download opens the transfer map.</h3><p class="detail">Only the two image references change. The text links still use their original definitions, so the reader gets the right file.</p><div class="proofline"><span class="tag">5 / 5 pictures correct</span><span class="tag">0 links redirected</span></div></div></div>
-<p class="note">Two guides, 144 image orders. Editing the image labels preserved all 696 download destinations. The offline report lets you inspect each case.</p></div>
+<p class="note">Two guides, 144 image orders. Editing the image labels preserved all 696 download destinations. Explore all 144 orders below.</p></div>
 </section>
-<details id="script"><summary>English transcript · jump to a line</summary><button class="cap" data-time="0.0"><span>0:00</span>Every picture loads. So why did we miss our train?</button><button class="cap" data-time="3.64"><span>0:04</span>Look closely. On the left, the tracks cross on a bridge.</button><button class="cap" data-time="7.48"><span>0:07</span>Only the white ring means you can transfer.</button><button class="cap" data-time="10.56"><span>0:11</span>Figureproof checks the pictures against an approved guide.</button><button class="cap" data-time="14.12"><span>0:14</span>A pinned Knolo pack pairs each heading with the right image.</button><button class="cap" data-time="18.56"><span>0:19</span>Two fixes look right.</button><button class="cap" data-time="20.68"><span>0:21</span>Change the shared definitions, and every picture lands in place.</button><button class="cap" data-time="24.48"><span>0:24</span>But click the transfer map, and you’ll download the bridge.</button><button class="cap" data-time="28.28"><span>0:28</span>Change just the image labels, and every download stays intact.</button><button class="cap" data-time="32.2"><span>0:32</span>We tested all one hundred and forty-four arrangements across two guides.</button><button class="cap" data-time="37.04"><span>0:37</span>Here’s the same problem in our own manual.</button><button class="cap" data-time="40.16"><span>0:40</span>The author swaps two screenshots, keeping the same file names.</button><button class="cap" data-time="44.72"><span>0:45</span>Both Knolo receipts still verify.</button><button class="cap" data-time="47.32"><span>0:47</span>But the old fix would now break the guide.</button><button class="cap" data-time="50.4"><span>0:50</span>Figureproof stops the edit.</button><button class="cap" data-time="52.52"><span>0:53</span>You can replay these checks offline.</button></details>
+
+<section id="orders" class="slab js-only" aria-labelledby="orders-title">
+ <div class="section-intro">
+  <div class="eyebrow">02 · Two sample documents</div>
+  <h2 id="orders-title">Trade any two figures.</h2>
+  <p>Pick two tiles to swap the images. A reader can still open every file. Compare the two repairs to see which downloads change.</p>
+  <p class="note">The tram guide has 120 possible orders. The illustrated manual has 24. Each picture in these examples shares a reference with one text link.</p>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/handoff/comparison.json">Published results ↗</a>
+ </div>
+ <div>
+  <div class="bar doc-switch">
+   <div class="groupline" role="group" aria-label="Select a document" id="manual-switch">
+    <button aria-pressed="true">Tram guide</button>
+    <button aria-pressed="false">User manual</button>
+   </div>
+   <button class="plain" id="reset-order">Reset example</button>
+  </div>
+  <div class="display order-desk">
+   <div class="bar pick">
+    <label for="placement" class="smallcaps">Submitted order</label>
+    <div class="stepper"><button id="back-order" aria-label="Previous order">←</button><select id="placement"></select><button id="next-order" aria-label="Next order">→</button></div>
+   </div>
+   <div id="tiles" role="group" aria-label="Choose two positions to swap"></div>
+   <div class="note" id="swaps" aria-live="polite"></div>
+   <div id="comparison-table" aria-live="polite" aria-atomic="true"></div>
+   <details class="fold" id="diff">
+    <summary>Inspect the Markdown changes</summary>
+    <p class="note">The excerpts show changed spans. The text links keep their labels in both versions.</p>
+    <div id="diffs"></div>
+   </details>
+  </div>
+  <div class="display all-checks">
+   <div class="bar">
+    <div><h3>Does this hold for every order?</h3><p class="note">Run the comparison in this tab. No upload or install.</p></div>
+    <button class="action" id="run-all">Check 144 orders</button>
+   </div>
+   <div id="checked" role="status" aria-live="polite"></div>
+   <button id="cases-download" class="plain" hidden>Save the case report ↓</button>
+  </div>
+  <p class="note">This browser exercise edits the two bundled Markdown examples and checks the link destinations. The project ZIP includes the Markdown parser, Knolo packs and local receipt verifier.</p>
+  <details class="fold" id="how-many">
+   <summary>Why are there 696 download checks?</summary>
+   <p>The five tram links are checked in 120 orders. The four manual links are checked in 24. That makes 600 + 96 checks per repair strategy. Many checks use the same link.</p>
+   <p>For each document, the browser computes a SHA-256 digest of the ordered case list. It compares that digest with the result from the original parser. Both procedures use the same two constructed examples.</p>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/scripts/compare-repairs.mjs">Original comparison ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/sample/references-swapped.md">Tram submission ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/submission.md">Manual submission ↗</a></div>
+  </details>
+ </div>
+</section>
+<section id="pin" class="slab js-only" aria-labelledby="pin-title">
+ <div class="section-intro">
+  <div class="eyebrow">03 · A control experiment</div>
+  <h2 id="pin-title">Who picked the reference?</h2>
+  <p>Keep the same tram guide and change only the source of approval. Both Knolo lookups verified in the local run. Only one reference catches the swapped maps.</p>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/control/comparison.json">Read both query records ↗</a>
+ </div>
+ <div>
+  <div class="groupline" role="group" aria-label="Choose a recorded reference" id="pins">
+   <button aria-pressed="true">Reviewed edition</button>
+   <button aria-pressed="false">Use the submission itself</button>
+  </div>
+  <div class="display pin-desk" id="pin-result" aria-live="polite"></div>
+  <p class="note">The example uses the inline version of the guide. A receipt can show which records a query returned. An editor still has to choose the right edition and keep its digest separately.</p>
+  <details class="fold" id="changed-files">
+   <summary>What if the files changed after the review?</summary>
+   <p>Suppose the manual’s author exchanges the two screenshot files without changing their names. The previous repair would reintroduce the mistake.</p>
+   <div class="bar changed"><button id="file-toggle" class="switch" aria-pressed="false">Swap the screenshot files</button><span class="smallcaps">Manual · 4 pictures</span></div>
+   <div id="recheck" role="status" aria-atomic="true"></div>
+   <p class="note">This is a replay of the manual example in the offline handoff desk. The real check reads all four local images again before offering the repair.</p>
+   <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Follow the handoff ↗</a>
+  </details>
+  <details class="fold" id="reproduce">
+   <summary>Replay with the Knolo CLI and both packs</summary>
+   <p>Extract the source ZIP. From its root, install the locked dependencies and run the local checks. Tested with Node 20.20.2, 22.14.0 and 26.13.1 on Windows x64.</p>
+   <code class="cmd">npm ci --ignore-scripts --no-audit --no-fund
+npm run reproduce
+npm test</code>
+   <p>To verify and cite the first binding receipt separately, use the installed CLI.</p>
+   <code class="cmd">npx --no-install knolo receipt verify pack/evidence/sheet.receipt.json --pack pack/sheet.v5
+npx --no-install knolo receipt cite pack/evidence/sheet.receipt.json --pack pack/sheet.v5</code>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9/pack">Packs and receipts ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/proof.md">Reproduction notes ↗</a></div>
+  </details>
+ </div>
+</section>
+
+<details id="script"><summary>English transcript<span class="js-only"> · jump to a line</span></summary><noscript><ol class="reading-only"><li><span class="mono">0:00</span> Every picture loads. So why did we miss our train?</li><li><span class="mono">0:04</span> Look closely. On the left, the tracks cross on a bridge.</li><li><span class="mono">0:07</span> Only the white ring means you can transfer.</li><li><span class="mono">0:11</span> Figureproof checks the pictures against an approved guide.</li><li><span class="mono">0:14</span> A pinned Knolo pack pairs each heading with the right image.</li><li><span class="mono">0:19</span> Two fixes look right.</li><li><span class="mono">0:21</span> Change the shared definitions, and every picture lands in place.</li><li><span class="mono">0:24</span> But click the transfer map, and you’ll download the bridge.</li><li><span class="mono">0:28</span> Change just the image labels, and every download stays intact.</li><li><span class="mono">0:32</span> We tested all one hundred and forty-four arrangements across two guides.</li><li><span class="mono">0:37</span> Here’s the same problem in our own manual.</li><li><span class="mono">0:40</span> The author swaps two screenshots, keeping the same file names.</li><li><span class="mono">0:45</span> Both Knolo receipts still verify.</li><li><span class="mono">0:47</span> But the old fix would now break the guide.</li><li><span class="mono">0:50</span> Figureproof stops the edit.</li><li><span class="mono">0:53</span> You can replay these checks offline.</li></ol></noscript><button class="cap" data-time="0.0"><span>0:00</span>Every picture loads. So why did we miss our train?</button><button class="cap" data-time="3.64"><span>0:04</span>Look closely. On the left, the tracks cross on a bridge.</button><button class="cap" data-time="7.48"><span>0:07</span>Only the white ring means you can transfer.</button><button class="cap" data-time="10.56"><span>0:11</span>Figureproof checks the pictures against an approved guide.</button><button class="cap" data-time="14.12"><span>0:14</span>A pinned Knolo pack pairs each heading with the right image.</button><button class="cap" data-time="18.56"><span>0:19</span>Two fixes look right.</button><button class="cap" data-time="20.68"><span>0:21</span>Change the shared definitions, and every picture lands in place.</button><button class="cap" data-time="24.48"><span>0:24</span>But click the transfer map, and you’ll download the bridge.</button><button class="cap" data-time="28.28"><span>0:28</span>Change just the image labels, and every download stays intact.</button><button class="cap" data-time="32.2"><span>0:32</span>We tested all one hundred and forty-four arrangements across two guides.</button><button class="cap" data-time="37.04"><span>0:37</span>Here’s the same problem in our own manual.</button><button class="cap" data-time="40.16"><span>0:40</span>The author swaps two screenshots, keeping the same file names.</button><button class="cap" data-time="44.72"><span>0:45</span>Both Knolo receipts still verify.</button><button class="cap" data-time="47.32"><span>0:47</span>But the old fix would now break the guide.</button><button class="cap" data-time="50.4"><span>0:50</span>Figureproof stops the edit.</button><button class="cap" data-time="52.52"><span>0:53</span>You can replay these checks offline.</button></details>
 </main>
 <footer><span class="credit">Figureproof <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
 </div>
@@ -160,7 +405,283 @@ for(const [i,b] of opts.entries())b.onclick=()=>{
  panels.forEach((q,k)=>q.hidden=i!==k);
 };
 const transcript=byId('script');
-document.querySelector('a[href="#script"]').addEventListener('click',()=>{transcript.open=true});
+for(const a of document.querySelectorAll('a[href="#script"]'))a.addEventListener('click',()=>{transcript.open=true});
 if(location.hash==='#script')transcript.open=true;
+
+// These controls only change the built-in player on this page.
+const mute=byId('quiet'),retry=byId('retry'),slow=byId('slow');
+// Do not start a media transfer when the browser explicitly requests data savings.
+if(!navigator.connection?.saveData)film.preload='metadata';
+mute.hidden=false;
+function syncVolume(){
+ const silent=film.muted||film.volume===0;
+ mute.setAttribute('aria-pressed',String(silent));
+ mute.textContent=silent?'Unmute video':'Mute video';
+}
+function syncBuffer(){
+ clearTimeout(syncBuffer.timer);
+ if(film.error||film.paused||film.ended||film.readyState>=3){slow.hidden=true;return}
+ syncBuffer.timer=setTimeout(()=>{slow.hidden=!!(film.paused||film.error||film.ended||film.readyState>=3)},4300);
+}
+mute.addEventListener('click',()=>{
+ if(film.volume===0)film.volume=0.7;
+ film.muted=mute.getAttribute('aria-pressed')!=='true';syncVolume();
+});
+film.addEventListener('volumechange',syncVolume);syncVolume();
+for(const ev of ['play','waiting','stalled','playing','pause','ended','error','canplay'])film.addEventListener(ev,syncBuffer);
+retry.addEventListener('click',()=>{
+ const old=film.currentTime;message.hidden=true;slow.hidden=true;
+ film.load();play(Number.isFinite(old)?old:0,true);
+});
+window.addEventListener('hashchange',()=>{if(location.hash==='#script')transcript.open=true});
+function downloadLocal(filename,body,type){
+ const blob=new Blob([body],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=filename;a.hidden=true;document.body.append(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function make(tag,cls='',value=''){
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ e.textContent=value;return e;
+}
+function press(el,on){el.setAttribute('aria-pressed',String(on))}
+function choices(nodes,fn){
+ for(const [idx,el] of nodes.entries())el.addEventListener('click',()=>{
+  nodes.forEach((b,i)=>press(b,i===idx));fn(idx);
+ });
+}
+function swapText(el,value){if(el.textContent!==String(value))el.textContent=value}
+
+</script>
+<script type="application/json" id="saved">{"docs":[{"name":"tram","body":"# Harbour Lines\n\nA pocket guide to a fictional tram map. Compare the marks at the crossing before deciding where to change.\n\n## Stay aboard\n\nFollow the continuous teal stroke. The bend at Quay stays on the same service.\n\n![One teal service bends through Quay][bay]\n\n## Change lines\n\nAt Exchange the white ring touches both services. This is where a change is possible.\n\n![A shared white ring connects the teal and orange lines][transfer]\n\n## Cross without changing\n\nThe upper line crosses over the lower one. There is no shared stop at the crossing.\n\n![A white bridge gap separates the crossing lines][bridge]\n\n## Walk between stops\n\nThe dashed walk links Arcade and Dock. The white circles represent two distinct stops.\n\n![A dotted connection joins two separate station rings][walk]\n\n## Turn back\n\nThe orange service stops at North Gate. The concourse beyond the terminal has no track.\n\n![A short orange service ends at North Gate][end]\n\n## Download the diagrams\n\n[Quay map][bay] · [Transfer map][transfer] · [Bridge map][bridge] · [Footway map][walk] · [Terminus map][end]\n\n[bay]: art/quay.svg\n[transfer]: art/exchange.svg\n[bridge]: art/viaduct.svg\n[walk]: art/arcade.svg\n[end]: art/terminal.svg\n","source":"references-approved.md","folder":"sample","count":120,"art":[{"art":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 286\" width=\"520\" height=\"286\" role=\"img\" aria-label=\"One teal service bends through Quay\"\u003e\n\u003ctitle\u003eOne teal service bends through Quay\u003c/title\u003e\n\u003crect width=\"520\" height=\"286\" fill=\"#f7f7ef\"/\u003e\n\u003cpath d=\"M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z\" fill=\"#e8f0e5\"/\u003e\n\u003cpath d=\"M366 -40C415 32 346 53 395 119S502 155 528 233\" stroke=\"#d6eaf2\" fill=\"none\" stroke-width=\"42\"/\u003e\n\u003cg fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\".87\"\u003e\n\u003cpath d=\"M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90\"/\u003e\n\u003c/g\u003e\n\u003cpath d=\"M-14 143H187Q200 143 214 129L295 54Q306 43 320 43H545\" fill=\"none\" stroke=\"#006f70\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003ccircle cx=\"58\" cy=\"143\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"200\" cy=\"139\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"336\" cy=\"43\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"448\" cy=\"43\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"65\" y=\"118\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMill\u003c/text\u003e\n\u003ctext x=\"200\" y=\"177\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eQuay\u003c/text\u003e\n\u003ctext x=\"336\" y=\"80\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eBay\u003c/text\u003e\n\u003ctext x=\"449\" y=\"80\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003ePort\u003c/text\u003e\n\u003c/svg\u003e\n","alt":"One teal service bends through Quay"},{"art":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 286\" width=\"520\" height=\"286\" role=\"img\" aria-label=\"A shared white ring connects the teal and orange lines\"\u003e\n\u003ctitle\u003eA shared white ring connects the teal and orange lines\u003c/title\u003e\n\u003crect width=\"520\" height=\"286\" fill=\"#f7f7ef\"/\u003e\n\u003cpath d=\"M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z\" fill=\"#e8f0e5\"/\u003e\n\u003cpath d=\"M366 -40C415 32 346 53 395 119S502 155 528 233\" stroke=\"#d6eaf2\" fill=\"none\" stroke-width=\"42\"/\u003e\n\u003cg fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\".87\"\u003e\n\u003cpath d=\"M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90\"/\u003e\n\u003c/g\u003e\n\u003cpath d=\"M170 304V235L260 143V-10\" fill=\"none\" stroke=\"#d45f35\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003cpath d=\"M-14 143H534\" fill=\"none\" stroke=\"#006f70\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003ccircle cx=\"58\" cy=\"143\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"454\" cy=\"143\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"43\" y=\"118\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMill\u003c/text\u003e\n\u003ctext x=\"454\" y=\"118\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003ePier\u003c/text\u003e\n\u003ccircle cx=\"260\" cy=\"40\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"170\" cy=\"251\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"280\" y=\"45\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMarket\u003c/text\u003e\n\u003ctext x=\"149\" y=\"257\" text-anchor=\"end\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eHill\u003c/text\u003e\n\u003ccircle cx=\"260\" cy=\"143\" r=\"17\" fill=\"#fffdfa\" stroke=\"#1a3442\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"286\" y=\"180\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eExchange\u003c/text\u003e\n\u003c/svg\u003e\n","alt":"A shared white ring connects the teal and orange lines"},{"art":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 286\" width=\"520\" height=\"286\" role=\"img\" aria-label=\"A white bridge gap separates the crossing lines\"\u003e\n\u003ctitle\u003eA white bridge gap separates the crossing lines\u003c/title\u003e\n\u003crect width=\"520\" height=\"286\" fill=\"#f7f7ef\"/\u003e\n\u003cpath d=\"M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z\" fill=\"#e8f0e5\"/\u003e\n\u003cpath d=\"M366 -40C415 32 346 53 395 119S502 155 528 233\" stroke=\"#d6eaf2\" fill=\"none\" stroke-width=\"42\"/\u003e\n\u003cg fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\".87\"\u003e\n\u003cpath d=\"M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90\"/\u003e\n\u003c/g\u003e\n\u003cpath d=\"M170 304V235L260 143V-10\" fill=\"none\" stroke=\"#d45f35\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003cpath d=\"M222 143H298\" fill=\"none\" stroke=\"#fffdfa\" stroke-width=\"31\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003cpath d=\"M-14 143H534\" fill=\"none\" stroke=\"#006f70\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003ccircle cx=\"58\" cy=\"143\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"454\" cy=\"143\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"43\" y=\"118\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMill\u003c/text\u003e\n\u003ctext x=\"454\" y=\"118\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003ePier\u003c/text\u003e\n\u003ccircle cx=\"260\" cy=\"40\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"170\" cy=\"251\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"280\" y=\"45\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMarket\u003c/text\u003e\n\u003ctext x=\"149\" y=\"257\" text-anchor=\"end\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eHill\u003c/text\u003e\n\u003c/svg\u003e\n","alt":"A white bridge gap separates the crossing lines"},{"art":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 286\" width=\"520\" height=\"286\" role=\"img\" aria-label=\"A dotted connection joins two separate station rings\"\u003e\n\u003ctitle\u003eA dotted connection joins two separate station rings\u003c/title\u003e\n\u003crect width=\"520\" height=\"286\" fill=\"#f7f7ef\"/\u003e\n\u003cpath d=\"M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z\" fill=\"#e8f0e5\"/\u003e\n\u003cpath d=\"M366 -40C415 32 346 53 395 119S502 155 528 233\" stroke=\"#d6eaf2\" fill=\"none\" stroke-width=\"42\"/\u003e\n\u003cg fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\".87\"\u003e\n\u003cpath d=\"M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90\"/\u003e\n\u003c/g\u003e\n\u003cpath d=\"M-12 85H551\" fill=\"none\" stroke=\"#006f70\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003cpath d=\"M-12 222H303L370 155V-12\" fill=\"none\" stroke=\"#d45f35\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003cpath d=\"M212 85L280 222\" fill=\"none\" stroke=\"#1a3442\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"4 12\"/\u003e\n\u003ccircle cx=\"212\" cy=\"85\" r=\"12\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"280\" cy=\"222\" r=\"12\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"54\" cy=\"85\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"459\" cy=\"85\" r=\"8\" fill=\"#fffdfa\" stroke=\"#006f70\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"83\" cy=\"222\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ctext x=\"215\" y=\"55\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eArcade\u003c/text\u003e\n\u003ctext x=\"278\" y=\"263\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eDock\u003c/text\u003e\n\u003ctext x=\"54\" y=\"55\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eMill\u003c/text\u003e\n\u003ctext x=\"459\" y=\"55\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003ePier\u003c/text\u003e\n\u003ctext x=\"83\" y=\"264\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eHill\u003c/text\u003e\n\u003c/svg\u003e\n","alt":"A dotted connection joins two separate station rings"},{"art":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 286\" width=\"520\" height=\"286\" role=\"img\" aria-label=\"A short orange service ends at North Gate\"\u003e\n\u003ctitle\u003eA short orange service ends at North Gate\u003c/title\u003e\n\u003crect width=\"520\" height=\"286\" fill=\"#f7f7ef\"/\u003e\n\u003cpath d=\"M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z\" fill=\"#e8f0e5\"/\u003e\n\u003cpath d=\"M366 -40C415 32 346 53 395 119S502 155 528 233\" stroke=\"#d6eaf2\" fill=\"none\" stroke-width=\"42\"/\u003e\n\u003cg fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\".87\"\u003e\n\u003cpath d=\"M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90\"/\u003e\n\u003c/g\u003e\n\u003cpath d=\"M-10 217H144L262 100H365\" fill=\"none\" stroke=\"#d45f35\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003ccircle cx=\"87\" cy=\"217\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"227\" cy=\"134\" r=\"8\" fill=\"#fffdfa\" stroke=\"#d45f35\" stroke-width=\"4.4\"/\u003e\n\u003ccircle cx=\"365\" cy=\"100\" r=\"14\" fill=\"#fffdfa\" stroke=\"#1a3442\" stroke-width=\"4.4\"/\u003e\n\u003cpath d=\"M385 78V122\" fill=\"none\" stroke=\"#1a3442\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /\u003e\n\u003ctext x=\"87\" y=\"257\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eHill\u003c/text\u003e\n\u003ctext x=\"247\" y=\"158\" text-anchor=\"start\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eArch\u003c/text\u003e\n\u003ctext x=\"365\" y=\"58\" text-anchor=\"middle\" fill=\"#1a3442\" font-size=\"16.5\" font-weight=\"600\" font-family=\"Arial,Helvetica,sans-serif\"\u003eNorth Gate\u003c/text\u003e\n\u003c/svg\u003e\n","alt":"A short orange service ends at North Gate"}],"headings":["Stay aboard","Change lines","Cross without changing","Walk between stops","Turn back"],"titles":["Quay","Transfer","Bridge","Footway","Terminus"],"numbers":[9,15,21,27,33],"labels":["bay","transfer","bridge","walk","end"],"names":["art/quay.svg","art/exchange.svg","art/viaduct.svg","art/arcade.svg","art/terminal.svg"],"downloadNames":["Quay map","Transfer map","Bridge map","Footway map","Terminus map"],"initial":[0,2,1,3,4],"summary":{"name":"tram","pin":{"sha256":"63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023","stateRoot":"sha256-1fb0f0c43e4dfe8dc977c08016691626c6d4463f5981d5e4923b2d27e85ef7e0"},"review":"628b7da305bb1f3136bc46701f5c7895033621e49a5e3b08077366c7a461aae7","receipts":["qr_758fb6a5e2024e52aa47e210","qr_b9d94ce054c24cf085551f08"],"figures":5,"orders":120,"histogram":[1,0,10,20,45,44],"alreadyCorrect":1,"labels":{"exactRestorations":119,"linksExamined":600,"redirected":0},"definitions":{"allFiguresMatch":120,"ordersWithRedirects":119,"redirected":480},"caseListSha256":"39b972fe5b42e5c0d80223d42bae3089b5711784e0922ce057fe4f5419c0bd63"}},{"name":"manual","body":"# Reviewing figures with Figureproof\n\nOpen the downloaded `proof.html` in a browser. The five diagrams belong to a fictional tram guide. Use the buttons at the top to switch examples. The report runs offline. You can switch to Chinese without reloading.\n\n## Spot the missed transfer\n\nSelect **Two swapped** and **Change lines**. The approved diagram shows a white ring where two lines meet. The submitted route crosses on a bridge. Both files are present. Only one tells a rider to change.\n\n![Review desk comparing the white transfer ring with the bridge gap][comparison]\n\n## Check the approval source\n\nChoose **Try a bad baseline**. The submitted guide has become its own reference. Both lookups still verify, and the misplaced images now pass. Recheck the independently recorded edition before approving a release. Return to **Use reviewed baseline**.\n\n![An incorrectly approved edition hides a misplaced transfer diagram][control]\n\n## Protect the download links\n\nSelect **Shared labels**, then **Preview changes**. The proposal edits two image labels and leaves all five download links alone. Save the copy beside the submitted Markdown so that the relative paths still resolve.\n\n![Two proposed label edits leave the five reference definitions intact][labels]\n\n## Inspect other orders\n\nSelect **Explore 120 orders**. Each digit names the diagram in that position. Pick any row to compare its placements. The total count of readable images stays at five in every order.\n\n![The grid of 120 diagram orders with one matching order][orders]\n\n---\n\nFull-size screenshots · [Compare diagrams][comparison] · [Check the baseline][control] · [Inspect the two edits][labels] · [Browse permutations][orders]\n\n[comparison]: review.png\n[control]: control.png\n[labels]: shared-labels.png\n[orders]: orders.png\n","source":"proposed.md","folder":"docs","count":24,"art":[],"headings":["Spot the missed transfer","Check the approval source","Protect the download links","Inspect other orders"],"titles":["Comparison","Approval","Link edits","Orders"],"numbers":[9,15,21,27],"labels":["comparison","control","labels","orders"],"names":["review.png","control.png","shared-labels.png","orders.png"],"downloadNames":["Compare diagrams","Check the baseline","Inspect the two edits","Browse permutations"],"initial":[0,2,1,3],"summary":{"name":"manual","pin":{"sha256":"5c6fb72a3d92e1b78741d164e3f0bbbaf265ef9fee31103e134b55a14c886d2a","stateRoot":"sha256-c3c6fed33e6a02e668c67b05ecc7fee2e6a57febe100980d75bde9c2876cfb03"},"review":"4a5229d6bdc87795f3dbaaddb3d07cf367bc4fdd7d8577030fb04b3d9c7ca80b","receipts":["qr_7e8b795d2455445ca4a1f3ba","qr_31c523df88ca41c8b2ed106a"],"figures":4,"orders":24,"histogram":[1,0,6,8,9],"alreadyCorrect":1,"labels":{"exactRestorations":23,"linksExamined":96,"redirected":0},"definitions":{"allFiguresMatch":24,"ordersWithRedirects":23,"redirected":72},"caseListSha256":"f56abfc695a71cd970b32c79af62b87ba3725f61d3ec3d6682bf55ac1cf93541"}}],"control":{"reviewed":{"markdown":"3fce0db39485079864725316c0754b372060c482aa0efdd733a4d7df00dbd726","decision":"relink","readable":5,"pin":{"sha256":"63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023","stateRoot":"sha256-1fb0f0c43e4dfe8dc977c08016691626c6d4463f5981d5e4923b2d27e85ef7e0"},"binding":{"query":"figureproof binding","count":6,"receiptId":"qr_7b60c46026d8412ba9d32745","bundleSha256":"sha256-81112b52a386fee85fce041f6b39c25370f1591ce8e7d26428afe9dc0149365a","planRoot":"sha256-db9a56ad00dc5306da4e08899b4206e2d8af16c00df8d785630435b414ab7a09","resultRoot":"sha256-c7ecdbd3db2b5d75c4825d11fc5746fd1c4deec90bfaf0493854ec934e226f0a"},"lines":[15,21]},"selfApproved":{"markdown":"3fce0db39485079864725316c0754b372060c482aa0efdd733a4d7df00dbd726","decision":"match","readable":5,"pin":{"sha256":"ac7a6e669e827c0f0afa0633d95080711a51a018343968dde0477b8e832e1349","stateRoot":"sha256-188a1c99fbe68f4cd9434ccbfc78f7a9198eeda23043714678c2fe0bd551a129"},"binding":{"query":"figureproof binding","count":6,"receiptId":"qr_5e554dad9c704b3ea1636ffe","bundleSha256":"sha256-7faaa571d9ab1b28f39ca0dbcb2ff8e81515816586a8f3017633be1e6d582152","planRoot":"sha256-db9a56ad00dc5306da4e08899b4206e2d8af16c00df8d785630435b414ab7a09","resultRoot":"sha256-86cf3350267aff70e7a3f7bf544b7032ccc9afe253d6b438d7b5eb1c187d5afd"},"lines":[]}}}</script>
+<script>
+(()=>{
+'use strict';
+const data=JSON.parse(byId('saved').textContent),docs=data.docs;
+function check(v){if(!v)throw Error('The bundled examples no longer agree with the recorded comparison.')}
+function permutations(items){
+ if(!items.length)return [[]];
+ return items.flatMap((x,i)=>permutations(items.filter((_,j)=>i!==j)).map(rest=>[x,...rest]));
+}
+const planned=docs.map(d=>permutations(d.labels.map((_,i)=>i)));
+const code=order=>order.map(v=>v+1).join('');
+const imgLine=/^(!\[.*\])\[([\w-]+)\]$/gm;
+const definition=/^\[([\w-]+)\]: (\S+)$/gm;
+function parse(document){
+ const defs=new Map(Array.from(document.matchAll(definition),m=>[m[1],m[2]]));
+ const refs=Array.from(document.matchAll(imgLine),m=>m[2]);
+ const links=Array.from(document.matchAll(/(^|[^!])\[([^\]\n]+)\]\[([\w-]+)\]/gm),m=>({name:m[2],url:defs.get(m[3])}));
+ return {images:refs.map(x=>defs.get(x)),links};
+}
+function measure(doc,order){
+ const n=doc.labels.length;
+ check(order.length===n&&new Set(order).size===n&&order.every(v=>Number.isInteger(v)&&v>=0&&v<n));
+ let i=0,j=0;
+ const source=doc.body.replace(imgLine,(_,before)=>before+'['+doc.labels[order[i++]]+']');
+ const labels=source.replace(imgLine,(_,before)=>before+'['+doc.labels[j++]+']');
+ const defs=source.replace(definition,(_,id)=>'['+id+']: '+doc.names[order.indexOf(doc.labels.indexOf(id))]);
+ const previous=parse(source),safe=parse(labels),other=parse(defs);
+ check(i===n&&j===n&&labels===doc.body);
+ for(const state of [previous,safe,other]){
+  check(state.images.length===n&&state.links.length===n);
+  check(state.links.every((a,k)=>a.name===doc.downloadNames[k]));
+ }
+ check(previous.images.every((url,k)=>url===doc.names[order[k]]));
+ check([safe,other].every(g=>g.images.every((url,k)=>url===doc.names[k])));
+ check(previous.links.every((a,k)=>a.url===doc.names[k]&&safe.links[k].url===a.url));
+ const edits=other.links.map((link,k)=>({title:link.name,before:doc.names[k],after:link.url,slot:k})).filter(r=>r.before!==r.after);
+ check(edits.length===order.filter((v,k)=>v!==k).length);
+ return {source,labels,defs,edits,previous,safe,other};
+}
+const diagrams=docs[0].art.map(f=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(f.art));
+function mapInto(element,index){
+ const alt=docs[0].art[index].alt;
+ element.alt=alt;element.src=diagrams[index];
+}
+const original=measure(docs[0],docs[0].initial);
+function compareMap(index){
+ const doc=docs[0],download=(index===0?original.other:original.safe).links[1];
+ const actual=doc.names.indexOf(download.url);
+ mapInto(byId('right-map'),1);mapInto(byId('actual-map'),actual);
+ swapText(byId('actual-file'),download.url.split('/').at(-1));
+ byId('actual-file').classList.toggle('wrong',actual!==1);
+}
+opts.forEach((button,i)=>button.addEventListener('click',()=>compareMap(i)));
+compareMap(0);
+const placement=byId('placement'),tiles=byId('tiles'),switchDoc=[...document.querySelectorAll('#manual-switch button')];
+let di=0,doc=docs[0],order=doc.initial.slice(),picked=null,table;
+function summarize(r){
+ const parent=byId('comparison-table');
+ const cleared=r.edits.length===0;
+ const title=make('div','analysis-note',cleared?'Already correct. Both repairs leave every link intact.':'Both repairs restore all '+doc.labels.length+' pictures.');
+ const metrics=make('div','metrics');
+ for(const [label,n] of [['Definition edits',r.edits.length],['Image label edits',0]]){
+  const block=make('div','metric'+(n?' bad':''));
+  block.append(make('span','',label),make('strong','',n+' '+(n===1?'link':'links')+' redirected'));
+  metrics.append(block);
+ }
+ parent.replaceChildren(title,metrics);
+ const diff=byId('diffs');diff.replaceChildren();
+ if(cleared){
+  diff.append(make('p','note','This order already matches the approved copy. There is nothing to edit.'));
+  return;
+ }
+ const links=make('ul','file-links');
+ for(const change of r.edits){
+  const row=make('li');
+  const path=make('div','mono');
+  path.append(make('span','',change.before),make('span','arrow',' → '),make('span','wrong',change.after));
+  row.append(make('strong','',change.title),path);links.append(row);
+ }
+ parent.append(make('p','note','Downloads affected by editing definitions'),links);
+ for(const [labels,head] of [[true,'Edit only image labels'],[false,'Rewrite shared definitions']]){
+  const group=make('div','changed-code');group.append(make('strong','',head));
+  for(const change of r.edits){
+   const i=change.slot;
+   const text=labels?('L'+doc.numbers[i]+'  ![…]['+doc.labels[order[i]]+'] → ![…]['+doc.labels[i]+']'):('['+doc.labels[i]+']: '+change.before+' → '+change.after);
+   group.append(make('code','ref',text));
+  }
+  diff.append(group);
+ }
+}
+function showSelection(){
+ let message;
+ if(picked!==null)message='Selected slot '+(picked+1)+'. Choose a second tile to swap, or select the first again to cancel.';
+ else {
+  const n=order.filter((v,i)=>v!==i).length;
+  message=doc.labels.length+' readable · '+n+' misplaced · '+(di===0?'Tiles show the actual maps.':'Tiles show the screenshot filenames.');
+ }
+ swapText(byId('swaps'),message);
+ [...tiles.children].forEach((e,k)=>press(e,k===picked));
+}
+function exchange(idx){
+ if(picked===null){picked=idx;showSelection();return}
+ if(picked===idx){picked=null;showSelection();return}
+ const next=order.slice();
+ [next[idx],next[picked]]=[next[picked],next[idx]];
+ update(next);tiles.children[idx].focus({preventScroll:true});
+}
+function update(placementOrder){
+ order=placementOrder.slice();picked=null;
+ placement.value=code(order);
+ check(placement.selectedIndex!==-1);
+ tiles.classList.toggle('manual',di===1);
+ const nodes=order.map((v,i)=>{
+  const wrong=v!==i,b=make('button','tile'+(wrong?' mismatch':''));
+  b.type='button';
+  b.append(make('span','slot',String(i+1)+' · '+doc.titles[i]));
+  if(di===0){
+   const img=make('img');img.width=520;img.height=286;mapInto(img,v);img.alt='';b.append(img);
+  }else{
+   const visual=make('span','file-cover');
+   visual.append(make('span','sheet-index','0'+(v+1)),make('span','sheet-file',doc.names[v]));
+   b.append(visual);
+  }
+  const mark=make('span','placed'),icon=make('span','',wrong?'✕ ':'✓ ');icon.setAttribute('aria-hidden','true');
+  mark.append(icon,document.createTextNode(wrong?doc.titles[v]:'In place'));
+  b.append(mark,make('span','sr',wrong?', misplaced. This slot expects '+doc.titles[i]+', and shows '+doc.titles[v]+'.':', this figure is in the right slot.'));
+  b.onclick=()=>exchange(i);
+  return b;
+ });
+ tiles.replaceChildren(...nodes);showSelection();summarize(measure(doc,order));
+}
+function setDoc(index){
+ di=index;doc=docs[di];
+ const all=planned[di];
+ placement.replaceChildren(...all.map((v,i)=>{
+  const id=code(v),o=make('option','',String(i+1).padStart(2,'0')+' / '+all.length+'   ·   '+id);
+  o.value=id;return o;
+ }));
+ update(doc.initial);
+}
+choices(switchDoc,setDoc);
+placement.onchange=()=>update(planned[di][placement.selectedIndex]);
+function step(d){
+ const all=planned[di],idx=(placement.selectedIndex+d+all.length)%all.length;update(all[idx]);
+}
+byId('back-order').onclick=()=>step(-1);
+byId('next-order').onclick=()=>step(1);
+byId('reset-order').onclick=()=>update(doc.initial);
+setDoc(0);
+async function digest(text){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');
+}
+const allBtn=byId('run-all'),reportBtn=byId('cases-download'),note=byId('checked');
+let file=null;
+async function auditAll(){
+ allBtn.disabled=true;reportBtn.hidden=true;file=null;
+ note.replaceChildren(make('p','note','Reading the two documents and checking each download…'));
+ try{
+  const secure=!!(window.crypto&&window.crypto.subtle&&window.TextEncoder);
+  let total=0,changed=0,examined=0;
+  const reports=[],rows=[];
+  for(const [i,d] of docs.entries()){
+   const cases=[];let moved=0;
+   const histogram=d.labels.map(()=>0);histogram.push(0);
+   for(const p of planned[i]){
+    const outcome=measure(d,p);
+    const count=outcome.edits.length;
+    total++;moved+=count;examined+=p.length;histogram[count]++;
+    const a=secure?await digest(outcome.source):null;
+    const b=secure?await digest(outcome.defs):null;
+    cases.push({order:code(p),submitted:a,alternative:b,moved:count});
+   }
+   changed+=moved;check(moved===d.summary.definitions.redirected);
+   check(cases.length===d.summary.orders&&histogram.every((x,j)=>x===d.summary.histogram[j]));
+   const stamp=secure?await digest(JSON.stringify(cases,null,2)+'\n'):null;
+   if(secure)check(stamp===d.summary.caseListSha256);
+   reports.push({document:d.name,orders:cases.length,checks:cases.length*d.labels.length,definitionRedirects:moved,labelRedirects:0,caseListSha256:stamp,cases});
+   rows.push(make('p','note',(i===0?'Tram':'Manual')+' · '+cases.length+' orders · '+moved+' of '+(cases.length*d.labels.length)+' downloads redirected by definition edits.'));
+  }
+  check(total===144&&changed===552&&examined===696);
+  const title=make('p','inline-status','144 orders checked. Label edits preserved all 696 downloads.');
+  const verdict=make('p','note',secure?'Both case lists match the published SHA-256 digests.':'Digests unavailable in this browser. Only the link and image counts were checked.');
+  note.replaceChildren(title,...rows,verdict);
+  if(secure){
+   file=JSON.stringify({example:'Figureproof',description:'Two fixed Markdown examples. Each digit identifies the approved figure placed in that slot. The submitted and alternative fields are SHA-256 digests of the submitted text and definition repair. The moved field counts changed text links after editing definitions.',comparison:reports},null,2)+'\n';
+   reportBtn.hidden=false;
+  }
+  swapText(allBtn,'Run again');
+ }catch{
+  file=null;reportBtn.hidden=true;swapText(allBtn,'Try again');
+  note.replaceChildren(make('p','inline-status caution','The browser check did not finish successfully. Use the commands below to check the original documents.'));
+ }finally{allBtn.disabled=false}
+}
+allBtn.onclick=auditAll;
+reportBtn.onclick=()=>{if(file)downloadLocal('Figureproof-cases.json',file,'application/json;charset=utf-8')};
+function showPin(idx){
+ const chosen=idx?data.control.selfApproved:data.control.reviewed;
+ const box=byId('pin-result');
+ const status=make('div','bar');
+ status.append(make('span','tag','Knolo receipt verified'),make('span','mono soft','Same input · '+chosen.readable+' files open'));
+ const title=make('h3','',idx?'The same mistake now passes.':'Two images need new links.');
+ const why=make('p','',idx?'The comparison uses the submitted edition as its own reference. That includes both mistakes, so every picture matches.':'The approved edition puts the transfer at line '+chosen.lines[0]+' and the bridge at line '+chosen.lines[1]+'. The submitted edition reverses them.');
+ const trace=make('dl','receipt');
+ for(const [k,v] of [['Result',chosen.decision],['Binding receipt',chosen.binding.receiptId],['Pack SHA-256',chosen.pin.sha256],['Input SHA-256',chosen.markdown]]){
+  trace.append(make('dt','',k),make('dd','ref',v));
+ }
+ box.replaceChildren(status,title,why,trace);box.classList.toggle('unsafe',idx===1);
+}
+choices([...document.querySelectorAll('#pins button')],showPin);showPin(0);
+let changed=false;
+function later(){
+ const button=byId('file-toggle');
+ press(button,changed);swapText(button,changed?'Restore original files':'Swap the screenshot files');
+ const before=docs[1].initial,names=docs[1].names,files=changed?before:names.map((_,i)=>i);
+ const current=before.map(v=>files[v]),count=current.filter((x,j)=>x===j).length;
+ const ifFixed=files.filter((x,j)=>x===j).length;
+ const lines=make('div','proposals');
+ for(const [title,n] of [['Before the proposed edit',count],['After the proposed edit',ifFixed]]){
+  const row=make('div','bar');row.append(make('span','',title),make('strong','mono',n+' / 4 correct'));lines.append(row);
+ }
+ const message=make('p','inline-status'+(changed?' caution':''),changed?'Withhold the old repair. The files have changed and the manual now reads correctly.':'The proposal fixes both misplaced screenshots.');
+ byId('recheck').replaceChildren(lines,message);
+}
+byId('file-toggle').onclick=()=>{changed=!changed;later()};later();
+
+})();
 </script>
 </body></html>
