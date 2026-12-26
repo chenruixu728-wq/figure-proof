@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Figureproof | Five maps load. Two are wrong.</title>
+<meta name="description" content="A bridge looks like a transfer. Figureproof checks each picture against the approved guide and protects the links readers use to download it.">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#102f44;--muted:#496176;--paper:#f7f8f7;--panel:white;--line:#d5dfe5;--blue:#124ca1;--hot:#ef7d45;--accent:#9decd2;--tint:#e8f2f6;--dark:#092337;--accentText:#064f53;color-scheme:light;--sans:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;--mono:'Cascadia Mono',Consolas,'SFMono-Regular',monospace}
+body.spark{--ink:#103e34;--muted:#4a665b;--paper:#f6f6ef;--line:#cedbd0;--blue:#186855;--hot:#ef7d45;--accent:#d4f578;--tint:#e1efdd;--dark:#0d3f34;--accentText:#145340}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;touch-action:manipulation;text-underline-offset:.2em}
+button{cursor:pointer;padding:0;margin:0;border:0;background:none;text-align:left}
+a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #ec692f;outline-offset:3px}
+.wrap{width:min(1260px,92vw);margin:0 auto}
+header,.nav,.brand,.aux,.credit{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;min-height:82px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:24px;letter-spacing:-.9px;font-weight:700}
+.brand svg{width:37px;height:37px}
+.spark .brand{font:700 25px Georgia;letter-spacing:-.9px}
+.nav{font-size:15px;font-weight:600;gap:25px}
+.nav a{text-decoration:none}
+.nav .zip{background:var(--dark);color:#fff;border-radius:9px;padding:10px 16px}
+.nav .zip:hover,.try-opt:hover,.jump:hover,.cap:hover{background:var(--tint);color:var(--ink)}
+main{margin:clamp(28px,4vw,52px) 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(275px,1fr);gap:clamp(23px,3.4vw,52px);align-items:start}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:var(--dark);color:#fff;overflow:hidden;isolation:isolate;border-radius:16px;box-shadow:0 8px 22px -14px #233e4973}
+video,.poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{background:var(--dark)}
+.poster{background:var(--dark);color:white;display:flex;flex-direction:column;padding:5.8%;justify-content:space-between;align-items:start;container-type:inline-size;overflow:hidden}
+.poster[hidden]{display:none}
+.eyebrow{font:650 13px/1.3 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.poster .eyebrow{font-size:clamp(11px,1.95cqw,19px);letter-spacing:.12em;color:var(--accent)}
+.poster .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.poster .big{display:block;font-size:8.2cqw;line-height:1.04;letter-spacing:-.047em;font-weight:650;max-width:68%;text-wrap:balance}
+.spark .poster .big{font:normal 8.6cqw/1.01 Georgia;letter-spacing:-.03em}
+.poster .play{display:flex;align-items:center;gap:1.7cqw;font-weight:600;font-size:clamp(13px,2.5cqw,25px)}
+.disc{border-radius:50%;width:7.2cqw;height:7.2cqw;min-width:33px;min-height:33px;display:grid;place-items:center;background:var(--accent);color:var(--dark);transition:transform .17s ease}
+.poster:hover .disc{transform:scale(1.09)}
+.poster:focus-visible{outline-offset:-7px}
+.disc svg{width:43%;height:43%;margin-left:5%}
+.aux{gap:15px;color:var(--muted);font-size:14px;margin:15px 0 0;flex-wrap:wrap;row-gap:7px}
+.aux a:first-of-type{margin-left:auto}
+.aux a{text-decoration:none;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(30px,2.7vw,41px);line-height:1.12;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.spark h1,.spark h2{font:normal clamp(34px,3.1vw,47px)/1.07 Georgia;letter-spacing:-.037em}
+h1{margin:12px 0 13px}
+.side p,.section-intro p{color:var(--muted);max-width:52ch;font-size:16px}
+.chapters{margin-top:clamp(14px,1.6vw,24px)}
+.jump,.cap{display:grid;width:100%;align-items:center;grid-template-columns:auto 1fr auto;gap:15px;padding:14px 6px;min-height:48px;border-top:1px solid var(--line);font-weight:600;font-size:16px}
+.jump:last-child{border-bottom:1px solid var(--line)}
+.jump span,.cap span{font:600 14px var(--mono);color:var(--blue)}
+.jump i{font-style:normal;font-weight:400;font-size:19px;color:var(--muted)}
+.jump[aria-current=true]{color:var(--blue);background:var(--tint)}
+.try{padding:42px 0 40px;border-top:1px solid var(--line);margin-top:clamp(26px,4vw,58px);display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:4vw;align-items:start}
+h2{margin:9px 0 14px;font-size:clamp(28px,2.5vw,36px)}
+.spark h2{font-size:clamp(29px,2.8vw,38px)}
+.selector{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.try-opt{padding:9px 15px;min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:9px;font-weight:600}
+.try-opt[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.evidence{border:1px solid var(--line);border-radius:14px;padding:24px;background:white}
+.verdict{font-size:23px;letter-spacing:-.5px;line-height:1.25;font-weight:650}
+.detail{font-size:16px;color:var(--muted);margin:10px 0 14px}
+.proofline{display:flex;gap:9px;flex-wrap:wrap}
+.tag{padding:5px 9px;border-radius:5px;font:600 14px/1.35 var(--mono);background:var(--tint);color:var(--accentText)}
+.evidence.warn .tag{background:#fff0df;color:#8e400f}
+.note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 2px;font-weight:600}
+.cap{font-size:16px;font-weight:400;grid-template-columns:70px 1fr;gap:0}
+footer{border-top:1px solid var(--line);padding:27px 0 36px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+footer a{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1.87fr) minmax(273px,1fr);gap:26px}.jump{font-size:15px;gap:10px;padding:10px 4px}.side p{font-size:15px}.aux{gap:12px;font-size:13px}.nav{gap:17px}.chapters{margin-top:14px}.try{gap:3vw}.brand{font-size:21px}}
+@media(max-width:860px){.hero{display:block}.side{margin-top:30px}.side p{max-width:66ch;font-size:16px}.try{grid-template-columns:1fr;gap:20px}.chapters{margin-top:19px}.jump{min-height:52px;gap:16px}.side h1{font-size:32px}header{min-height:70px}.brand svg{width:32px;height:32px}.nav .guide{display:none}.wrap{width:min(94vw,726px)}.aux{margin-top:12px}.player{border-radius:12px}}
+@media(max-width:570px){body{font-size:16px}.wrap{width:91.6vw}.nav{font-size:14px;gap:12px}.nav .zip{padding:8px 10px}.nav .repo{display:none}.brand,.spark .brand{font-size:21px;gap:8px}.brand svg{width:30px;height:30px}header{min-height:66px}main{margin-top:19px}.poster .eyebrow{font-size:10px}.side{margin-top:25px}.aux{gap:11px}.aux a:first-of-type{margin-left:0}.aux .runtime{width:100%}.side p{line-height:1.52}.selector{display:grid;grid-template-columns:1fr 1fr;gap:7px}.try-opt{padding:8px 4px;text-align:center;font-size:14px}.evidence{padding:18px}.verdict{font-size:21px}.detail{font-size:15px}.try{padding:26px 0}.jump,.cap{font-size:15px}.cap{grid-template-columns:60px 1fr}summary{padding:19px 0}.credit{gap:7px}.poster .big{font-size:9cqw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand,.nav .zip,.poster .play{white-space:nowrap}
+@media(max-width:380px){.brand,.spark .brand{font-size:18px;gap:6px}.brand svg{width:26px;height:26px}.nav .zip{font-size:13px;padding:8px}.poster .play{font-size:12px}}
+@media(max-width:335px){.nav .zip{font-size:12px;padding:7px}.spark .brand{font-size:17px}.poster .play{font-size:11px}.selector{gap:5px}.try-opt{font-size:13px}}
+@media (forced-colors:active){.try-opt[aria-pressed=true]{outline:2px solid ButtonText}.poster,.nav .zip{border:1px solid ButtonText}}
+
+.poster{isolation:isolate}
+</style>
+</head>
+<body class="knolo">
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#0d3047"/><path stroke="#84ecd0" stroke-width="4" d="M0 19H40M20 0V40"/><circle cx="20" cy="19" r="8" fill="#fff" stroke="#0d3047" stroke-width="3"/></svg> Figureproof</div>
+<nav aria-label="Project" class="nav"><a class="guide" href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/figure-proof/archive/309ef13ce734998ec8e899f5bbfa7914223218f9.zip">Download ZIP ↓</a></nav>
+</header>
+<main>
+<section class="hero" aria-label="Video and chapters">
+<div>
+<div class="player">
+<video id="film" src="Figureproof.mp4" preload="metadata" controls playsinline aria-label="Figureproof English demonstration" aria-describedby="features" tabindex="0"></video>
+<button id="start" class="poster" aria-label="Play the 56-second English demo" hidden>
+<span class="eyebrow">A tram guide in review</span>
+<span class="big">Can I change<br>trains here?</span>
+<span class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2L22 12 3 22Z"/></svg></span> Play demo &nbsp;·&nbsp; 0:56</span>
+<svg aria-hidden="true" class="art" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dot" width="29" height="29" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#c0f1f0" opacity=".13"/></pattern></defs><rect x="500" width="460" height="540" fill="url(#dot)"/>
+<g fill="none" stroke-width="20"><path d="M748 570V-20" stroke="#ffa36f"/><path d="M520 570V435Q520 336 606 336H984" stroke="#89efcb"/><path d="M534 -20V40Q534 137 625 137H984" stroke="#092337" stroke-width="56"/><path d="M534 -20V40Q534 137 625 137H984" stroke="#89efcb"/></g>
+<g fill="#fff" stroke="#092337" stroke-width="8"><circle cx="748" cy="336" r="37"/><circle cx="748" cy="336" r="16" fill="#092337"/><circle cx="610" cy="336" r="13"/><circle cx="897" cy="336" r="13"/><circle cx="897" cy="137" r="13"/><circle cx="748" cy="452" r="13"/></g></svg>
+</button>
+</div>
+<div class="aux"><span id="features" class="runtime">English audio and captions</span><a download href="Figureproof.mp4">MP4 &nbsp;·&nbsp; 3.1 MB ↓</a><a href="#script">Transcript</a><a download href="Figureproof.en.vtt">VTT ↓</a></div>
+<div role="status" id="message" hidden class="note">Playback failed. Use the MP4 link above or download the project ZIP.</div>
+</div>
+<div class="side">
+<div class="eyebrow">Knolo V5 · Figure review</div>
+<h1>Five maps load. Two are wrong.</h1>
+<p>A bridge looks like a transfer. Figureproof checks each picture against the approved guide and protects the links readers use to download it.</p>
+<nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Bridge or transfer?<i aria-hidden="true">↗</i></button><button class="jump" data-time="20.68"><span>0:21</span>Follow the download<i aria-hidden="true">↗</i></button><button class="jump" data-time="32.2"><span>0:32</span>Test every order<i aria-hidden="true">↗</i></button><button class="jump" data-time="44.72"><span>0:45</span>Reject an outdated edit<i aria-hidden="true">↗</i></button></nav>
+</div>
+</section>
+<section class="try" aria-labelledby="experiment">
+<div class="section-intro"><div class="eyebrow">Try the tram example</div><h2 id="experiment">Which fix would you ship?</h2><p>Two pictures have traded places. Both fixes put them back. See what happens to a reader who downloads the transfer map.</p></div>
+<div><div class="selector" role="group" aria-label="Choose a repair"><button class="try-opt" aria-pressed="true">Edit definitions</button><button class="try-opt" aria-pressed="false">Edit image labels</button></div>
+<div id="result" aria-live="polite" aria-atomic="true"><div class="evidence warn"><h3 class="verdict" style="margin:0">The download opens the bridge.</h3><p class="detail">The picture and its download share a definition. Swapping the paths repairs the pictures but redirects both text links.</p><div class="proofline"><span class="tag">5 / 5 pictures correct</span><span class="tag">2 links redirected</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">The download opens the transfer map.</h3><p class="detail">Only the two image references change. The text links still use their original definitions, so the reader gets the right file.</p><div class="proofline"><span class="tag">5 / 5 pictures correct</span><span class="tag">0 links redirected</span></div></div></div>
+<p class="note">Two guides, 144 image orders. Editing the image labels preserved all 696 download destinations. The offline report lets you inspect each case.</p></div>
+</section>
+<details id="script"><summary>English transcript · jump to a line</summary><button class="cap" data-time="0.0"><span>0:00</span>Every picture loads. So why did we miss our train?</button><button class="cap" data-time="3.64"><span>0:04</span>Look closely. On the left, the tracks cross on a bridge.</button><button class="cap" data-time="7.48"><span>0:07</span>Only the white ring means you can transfer.</button><button class="cap" data-time="10.56"><span>0:11</span>Figureproof checks the pictures against an approved guide.</button><button class="cap" data-time="14.12"><span>0:14</span>A pinned Knolo pack pairs each heading with the right image.</button><button class="cap" data-time="18.56"><span>0:19</span>Two fixes look right.</button><button class="cap" data-time="20.68"><span>0:21</span>Change the shared definitions, and every picture lands in place.</button><button class="cap" data-time="24.48"><span>0:24</span>But click the transfer map, and you’ll download the bridge.</button><button class="cap" data-time="28.28"><span>0:28</span>Change just the image labels, and every download stays intact.</button><button class="cap" data-time="32.2"><span>0:32</span>We tested all one hundred and forty-four arrangements across two guides.</button><button class="cap" data-time="37.04"><span>0:37</span>Here’s the same problem in our own manual.</button><button class="cap" data-time="40.16"><span>0:40</span>The author swaps two screenshots, keeping the same file names.</button><button class="cap" data-time="44.72"><span>0:45</span>Both Knolo receipts still verify.</button><button class="cap" data-time="47.32"><span>0:47</span>But the old fix would now break the guide.</button><button class="cap" data-time="50.4"><span>0:50</span>Figureproof stops the edit.</button><button class="cap" data-time="52.52"><span>0:53</span>You can replay these checks offline.</button></details>
+</main>
+<footer><span class="credit">Figureproof <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/figure-proof/tree/309ef13ce734998ec8e899f5bbfa7914223218f9">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/figure-proof/blob/309ef13ce734998ec8e899f5bbfa7914223218f9/docs/handoff.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
+</div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const film=byId('film'),start=byId('start'),message=byId('message');
+function onFail(){start.hidden=true;message.hidden=false}
+film.addEventListener('error',onFail);
+if(film.error)onFail();else start.hidden=false;
+const jumps=[...document.querySelectorAll('.jump')];
+function update(){
+ const active=jumps.filter(b=>Number(b.dataset.time)<=film.currentTime+.01).pop();
+ for(const b of jumps)if(b===active&&!film.ended)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+}
+function play(time,seek){
+ start.hidden=true;
+ if(seek)film.currentTime=time;
+ film.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')onFail()});
+ if(seek)film.scrollIntoView({block:'nearest',behavior:'instant'});
+ film.focus({preventScroll:true});
+ update();
+}
+start.onclick=()=>play(0,false);
+film.addEventListener('timeupdate',()=>{if(start.hidden)update()});
+film.addEventListener('play',()=>{start.hidden=true;update()});
+film.addEventListener('ended',()=>{start.hidden=false;film.currentTime=0;for(const b of jumps)b.removeAttribute('aria-current')});
+for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>play(Number(b.dataset.time),true);
+const opts=[...document.querySelectorAll('.try-opt')],panels=[...document.querySelectorAll('.evidence')];
+for(const [i,b] of opts.entries())b.onclick=()=>{
+ opts.forEach((q,k)=>q.setAttribute('aria-pressed',String(i===k)));
+ panels.forEach((q,k)=>q.hidden=i!==k);
+};
+const transcript=byId('script');
+document.querySelector('a[href="#script"]').addEventListener('click',()=>{transcript.open=true});
+if(location.hash==='#script')transcript.open=true;
+</script>
+</body></html>
