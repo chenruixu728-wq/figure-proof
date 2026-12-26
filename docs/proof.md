@@ -35,6 +35,18 @@ For the second row, substitute `desk.receipt.json` in both commands. For a live 
 3. [Decode](../lib/cards.mjs) expects one `FP1` JSON record on its own line in each retrieved chunk. The index, numbered plates and three decisions must be complete. The loose source cards are provided for inspection. A check works without them.
 4. [Compare](../lib/compare.mjs) binds each figure to a heading, its parsed alt text and the digest of the file at its current location. A possible repair requires a one-to-one permutation of distinct figures and an exact URL or reference label span for each edit. The [report](../lib/report.mjs) rechecks the proposed figures, ordinary link destinations and original definition text.
 
+## What if a caption mentions guidance?
+
+In a tram guide, a heading such as *Guidance on staying aboard* can put a figure in both searches. A caption can do the same. The [overlap test](../test/pack.test.mjs) changes one heading and a different caption. The binding query now returns six hits and the guidance query returns five. Two hits are shared, leaving nine distinct cards. The editor sees five figures and three instructions plus the index.
+
+Both receipts retain every hit in order. After the CLI verifies the receipts and the reader retrieves each object, the decoder counts a repeated binding once only if its object ID and full content agree in both results. A missing binding, an unexpected overlap or a repeated hit within one result stops the review. The test also swaps two images and checks that the proposal restores the entire revised source.
+
+Run just this case after installing dependencies.
+
+```sh
+node --test --test-name-pattern="containing guidance" test/pack.test.mjs
+```
+
 ## Can a verified lookup still approve a mistake?
 
 Run `npm run control`. Both trials read the same [swapped Markdown](../sample/swapped.md), whose SHA-256 is `3fce0db39485079864725316c0754b372060c482aa0efdd733a4d7df00dbd726`. Only the choice of edition changes.

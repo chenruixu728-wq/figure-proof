@@ -116,3 +116,63 @@ test('command line keeps the original and never replaces a preview', t => {
   assert.throws(() => readFileSync(join(dir,'held.md')), {code:'ENOENT'});
   assert.match(execFileSync(process.execPath,[join(base,'figure.mjs'),'--help'],{encoding:'utf8'}), /freeze/);
 });
+
+// Both search phrases start with "figureproof". A traveller's caption can
+// contain "guidance" too, so one image can be a hit in both queries.
+function overlappingResults() {
+  const rows = rowsOf(loadGuide(source));
+  rows[0].alt = 'Guidance for boarding at Quay';
+  const cards = [...makeCards(rows)].map(([objectId,content]) => ({
+    objectId, content, group:objectId.startsWith('guide-')?'desk':'sheet',
+  }));
+  const shared = {...cards.find(c => c.objectId === 'plate-01'),group:'desk'};
+  return {cards, shared};
+}
+
+test('overlap keeps the binding once and still requires both complete results', () => {
+  const {cards, shared} = overlappingResults();
+  const decoded = decodeCards([shared,...cards]);
+  assert.deepEqual(decoded,decodeCards(cards));
+  assert.equal(decoded.plates.length,5);
+  assert.deepEqual(Object.keys(decoded.guides).sort(),['match','relink','review']);
+  for (const missing of ['plate-01','guide-review']) {
+    const rest = cards.filter(c => c.objectId !== missing);
+    assert.throws(() => decodeCards([...rest,shared]));
+  }
+});
+
+test('overlap must be the same figure object and content in distinct results', () => {
+  const {cards,shared} = overlappingResults();
+  for (const change of [{objectId:'unmapped'}, {content:shared.content+'\n'}, {group:'sheet'}]) {
+    assert.throws(() => decodeCards([...cards,{...shared,...change}]));
+  }
+  assert.throws(() => decodeCards([...cards,shared,shared]));
+  const duplicateId = cards.map(c => c.objectId === 'guide-review' ? {...c,objectId:'plate-01'} : c);
+  assert.throws(() => decodeCards(duplicateId),/exact repeat/);
+  const index = cards.find(c => c.objectId === 'index');
+  assert.throws(() => decodeCards([...cards,{...index,group:'desk'}]));
+});
+
+test('a heading and an alt text containing guidance survive both real MCP queries', async t => {
+  const dir = temporary(t);
+  cpSync(join(base,'sample'),dir,{recursive:true});
+  const name = join(dir,'approved.md');
+  const revised = readFileSync(name,'utf8')
+    .replace('## Stay aboard','## Guidance on staying aboard')
+    .replace('A shared white ring','Guidance for transfers. A shared white ring');
+  writeFileSync(name,revised);
+  const target = join(dir,'edition');
+  const fresh = await freeze(name,target);
+  assert.equal(fresh.proof.sheet.count,6);
+  assert.equal(fresh.proof.desk.count,5);
+  const again = await inspect(target,fresh.pin.sha256);
+  assert.deepEqual(again.plates,fresh.plates);
+  assert.deepEqual(again.guides,fresh.guides);
+  assert.equal(assess(name,again).report.decision,'match');
+  const input = join(dir,'incoming.md');
+  writeFileSync(input,revised.replace('art/exchange.svg','art/from-quay.svg')
+    .replace('art/quay.svg','art/exchange.svg').replace('art/from-quay.svg','art/quay.svg'));
+  const result = assess(input,again);
+  assert.equal(result.report.decision,'relink');
+  assert.equal(result.copy,revised);
+});
