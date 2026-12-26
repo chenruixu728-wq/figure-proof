@@ -1,0 +1,41 @@
+{
+  "reviewed": {
+    "markdown": "3fce0db39485079864725316c0754b372060c482aa0efdd733a4d7df00dbd726",
+    "decision": "relink",
+    "readable": 5,
+    "pin": {
+      "sha256": "63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023",
+      "stateRoot": "sha256-1fb0f0c43e4dfe8dc977c08016691626c6d4463f5981d5e4923b2d27e85ef7e0"
+    },
+    "binding": {
+      "query": "figureproof binding",
+      "count": 6,
+      "receiptId": "qr_7b60c46026d8412ba9d32745",
+      "bundleSha256": "sha256-81112b52a386fee85fce041f6b39c25370f1591ce8e7d26428afe9dc0149365a",
+      "planRoot": "sha256-db9a56ad00dc5306da4e08899b4206e2d8af16c00df8d785630435b414ab7a09",
+      "resultRoot": "sha256-c7ecdbd3db2b5d75c4825d11fc5746fd1c4deec90bfaf0493854ec934e226f0a"
+    },
+    "lines": [
+      15,
+      21
+    ]
+  },
+  "selfApproved": {
+    "markdown": "3fce0db39485079864725316c0754b372060c482aa0efdd733a4d7df00dbd726",
+    "decision": "match",
+    "readable": 5,
+    "pin": {
+      "sha256": "ac7a6e669e827c0f0afa0633d95080711a51a018343968dde0477b8e832e1349",
+      "stateRoot": "sha256-188a1c99fbe68f4cd9434ccbfc78f7a9198eeda23043714678c2fe0bd551a129"
+    },
+    "binding": {
+      "query": "figureproof binding",
+      "count": 6,
+      "receiptId": "qr_5e554dad9c704b3ea1636ffe",
+      "bundleSha256": "sha256-7faaa571d9ab1b28f39ca0dbcb2ff8e81515816586a8f3017633be1e6d582152",
+      "planRoot": "sha256-db9a56ad00dc5306da4e08899b4206e2d8af16c00df8d785630435b414ab7a09",
+      "resultRoot": "sha256-86cf3350267aff70e7a3f7bf544b7032ccc9afe253d6b438d7b5eb1c187d5afd"
+    },
+    "lines": []
+  }
+}

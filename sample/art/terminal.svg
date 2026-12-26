@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 286" width="520" height="286" role="img" aria-label="A short orange service ends at North Gate">
+<title>A short orange service ends at North Gate</title>
+<rect width="520" height="286" fill="#f7f7ef"/>
+<path d="M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z" fill="#e8f0e5"/>
+<path d="M366 -40C415 32 346 53 395 119S502 155 528 233" stroke="#d6eaf2" fill="none" stroke-width="42"/>
+<g fill="none" stroke="#ffffff" stroke-width="5" opacity=".87">
+<path d="M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90"/>
+</g>
+<path d="M-10 217H144L262 100H365" fill="none" stroke="#d45f35" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="87" cy="217" r="8" fill="#fffdfa" stroke="#d45f35" stroke-width="4.4"/>
+<circle cx="227" cy="134" r="8" fill="#fffdfa" stroke="#d45f35" stroke-width="4.4"/>
+<circle cx="365" cy="100" r="14" fill="#fffdfa" stroke="#1a3442" stroke-width="4.4"/>
+<path d="M385 78V122" fill="none" stroke="#1a3442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="87" y="257" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Hill</text>
+<text x="247" y="158" text-anchor="start" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Arch</text>
+<text x="365" y="58" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">North Gate</text>
+</svg>

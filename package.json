@@ -1,0 +1,27 @@
+{
+  "name": "figure-proof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare local Markdown figures with a pinned editorial contact sheet, with offline Knolo receipts.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.20.2"
+  },
+  "scripts": {
+    "test": "node --test test/guide.test.mjs test/pack.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "check": "node scripts/replay.mjs",
+    "verify": "node scripts/verify.mjs",
+    "control": "node scripts/control.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/exchange": "0.1.1",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2",
+    "mdast-util-from-markdown": "2.0.2"
+  }
+}

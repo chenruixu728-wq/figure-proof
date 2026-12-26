@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 286" width="520" height="286" role="img" aria-label="One teal service bends through Quay">
+<title>One teal service bends through Quay</title>
+<rect width="520" height="286" fill="#f7f7ef"/>
+<path d="M0 29L75 20L167 30L196 0H248L121 145L112 214L48 244L0 260ZM520 210L439 221L387 286H520Z" fill="#e8f0e5"/>
+<path d="M366 -40C415 32 346 53 395 119S502 155 528 233" stroke="#d6eaf2" fill="none" stroke-width="42"/>
+<g fill="none" stroke="#ffffff" stroke-width="5" opacity=".87">
+<path d="M-10 84L175 82L262 8L291 -12M101 0V268M0 199L154 199L285 66H367M5 39H169V284M282 226L398 224L462 288M308 180L392 268M482 45L492 88L526 90"/>
+</g>
+<path d="M-14 143H187Q200 143 214 129L295 54Q306 43 320 43H545" fill="none" stroke="#006f70" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="143" r="8" fill="#fffdfa" stroke="#006f70" stroke-width="4.4"/>
+<circle cx="200" cy="139" r="8" fill="#fffdfa" stroke="#006f70" stroke-width="4.4"/>
+<circle cx="336" cy="43" r="8" fill="#fffdfa" stroke="#006f70" stroke-width="4.4"/>
+<circle cx="448" cy="43" r="8" fill="#fffdfa" stroke="#006f70" stroke-width="4.4"/>
+<text x="65" y="118" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Mill</text>
+<text x="200" y="177" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Quay</text>
+<text x="336" y="80" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Bay</text>
+<text x="449" y="80" text-anchor="middle" fill="#1a3442" font-size="16.5" font-weight="600" font-family="Arial,Helvetica,sans-serif">Port</text>
+</svg>
