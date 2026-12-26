@@ -10,7 +10,7 @@ import { exercise } from '../lib/permutations.mjs';
 const sheet = await inspect(join(base, 'pack'), json(join(base,'edition.json')).sha256);
 const view = visual(sheet);
 const root = join(base, 'sample');
-for (const id of ['swapped', 'missing', 'combined', 'renamed', 'approved']) {
+for (const id of ['swapped', 'missing', 'combined', 'renamed', 'approved', 'references-swapped']) {
   const path = join(root, id + '.md');
   view.record(id, path, assess(path, sheet));
 }

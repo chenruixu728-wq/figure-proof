@@ -19,6 +19,7 @@
     return el;
   }
   const names = {
+    'references-swapped':['Shared labels','共享引用'],
     swapped:['Two swapped','两图对调'], missing:['Missing file','文件缺失'], combined:['Mixed faults','多处错误'],
     renamed:['Renamed','文件改名'], approved:['Approved copy','审核原稿'],
   };
@@ -164,6 +165,11 @@
         '已匹配指定版本，版面质量和事实准确性仍需人工确认。') :
         t('Automatic changes are on hold. Review the marked items before exporting again.',
           '已停止自动修改，请逐一核对标记项后再导出。'));
+    if (fix && active.edits.some(e=>e.kind==='label')) {
+      set('heading',t('Fix the image, keep the download.','修正配图，保留下载链接'));
+      set('reason', t('Change only the image uses. The second read checked every figure, link destination and definition.',
+        '只改错位图片的引用。副本已逐张核对，普通链接目标和定义均未改变。'));
+    }
     set('action',fix?t('Preview changes →','预览修改 →'):pass?t('View evidence →','查看依据 →'):t('Review issues →','查看问题 →'));
     byId('action').onclick = fix ? changes : pass ? evidence : problems;
     if (data !== delivery) {
@@ -207,9 +213,22 @@
     open(t('Which records were checked?','核对了哪些记录？'),...lines);
   }
   function changes() {
-    const diff=active.edits.map(e=>'L'+e.line+'\n− '+e.from+'\n+ '+e.to).join('\n\n');
+    const labels=active.edits.filter(e=>e.kind==='label');
+    const diff=active.edits.map(e=>e.kind==='label'
+      ? 'L'+e.line+'   ![…]['+e.from+']  →  ![…]['+e.to+']\n'+
+        t('Definitions left at lines ','原定义仍在第 ')+e.fromDefinition+' / '+e.toDefinition+t('',' 行')
+      : 'L'+e.line+'\n− '+e.from+'\n+ '+e.to).join('\n\n');
     const items=[node('p',t('Review these destinations. The heading, caption and surrounding text are unchanged.',
       '请核对下列路径。章节标题、图片说明和其他内容均未改动。')),node('pre',diff)];
+    if (labels.length) {
+      const kept=active.preserved;
+      const n=labels.reduce((sum,e)=>sum+e.sharedLinks,0);
+      items[0]=node('p',t('Only the last bracketed labels in the images change. '+n+
+        ' ordinary links also use these definitions.','仅修改图片末尾的引用标签。另有 '+n+' 个普通链接共用这些定义。'));
+      if (kept) items.push(node('p',t('Rechecked '+kept.links+' link destinations and '+
+        kept.definitions+' definitions. All are unchanged.','重新核对了 '+kept.links+' 个普通链接目标和 '+
+        kept.definitions+' 处定义，全部保持原样。')));
+    }
     if (active.copy) {
       items.push(node('p',t('Save the copy beside the original so its relative links resolve.','请把副本放在原文档旁边，以便相对路径能正确打开。')),
         button(t('Save proposed Markdown','下载建议稿'),()=>{
