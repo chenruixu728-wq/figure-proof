@@ -19,14 +19,19 @@ for (const group of ['sheet', 'desk']) {
   const a = live.proof[group], b = delivered.proof[group];
   need(a.planRoot === b.planRoot && a.resultRoot === b.resultRoot, 'Unstable lookup: ' + group);
 }
-const cases = { approved: 'match', swapped: 'relink', renamed: 'match', missing: 'review', combined: 'review' };
+const cases = {
+  approved: 'match', swapped: 'relink', renamed: 'match', missing: 'review', combined: 'review',
+  'references-swapped': 'relink',
+};
 const approved = readFileSync(join(root, 'approved.md'), 'utf8');
+const labels = readFileSync(join(root, 'references-approved.md'), 'utf8');
 for (const [id, expected] of Object.entries(cases)) {
   const {report, copy} = assess(join(root, id + '.md'), live);
   need(expected === report.decision, 'Unexpected result for ' + id);
-  need(id === 'swapped' ? copy === approved : copy === undefined, 'Unexpected repair: ' + id);
+  const target = id === 'swapped' ? approved : id === 'references-swapped' ? labels : undefined;
+  need(copy === target, 'Unexpected repair: ' + id);
   write(join(out, id + '.json'), format(report));
-  console.log(id.padEnd(12) + report.decision + '  ' + report.readable + '/' + report.seen +
+  console.log(id.padEnd(21) + report.decision + '  ' + report.readable + '/' + report.seen +
     ' readable, ' + report.edits.length + ' proposed edits');
 }
 const trials = exercise(approved, live.plates, url => readAsset(root, url));

@@ -15,7 +15,9 @@
     "verify": "node scripts/verify.mjs",
     "control": "node scripts/control.mjs",
     "handoff": "node scripts/transfer.mjs",
-    "desk": "node scripts/desk.mjs"
+    "desk": "node scripts/desk.mjs",
+    "compare": "node scripts/compare-repairs.mjs",
+    "reproduce": "node scripts/verify.mjs && node scripts/control.mjs && node scripts/compare-repairs.mjs && node scripts/transfer.mjs"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",

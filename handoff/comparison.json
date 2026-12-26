@@ -1,0 +1,72 @@
+{
+  "version": "figureproof-comparison-v1",
+  "rows": [
+    {
+      "name": "tram",
+      "pin": {
+        "sha256": "63927c3169411c80dfe5188447c1130f097c44127e7bd9b9baac4c5ab6f1d023",
+        "stateRoot": "sha256-1fb0f0c43e4dfe8dc977c08016691626c6d4463f5981d5e4923b2d27e85ef7e0"
+      },
+      "review": "628b7da305bb1f3136bc46701f5c7895033621e49a5e3b08077366c7a461aae7",
+      "receipts": [
+        "qr_758fb6a5e2024e52aa47e210",
+        "qr_b9d94ce054c24cf085551f08"
+      ],
+      "figures": 5,
+      "orders": 120,
+      "histogram": [
+        1,
+        0,
+        10,
+        20,
+        45,
+        44
+      ],
+      "alreadyCorrect": 1,
+      "labels": {
+        "exactRestorations": 119,
+        "linksExamined": 600,
+        "redirected": 0
+      },
+      "definitions": {
+        "allFiguresMatch": 120,
+        "ordersWithRedirects": 119,
+        "redirected": 480
+      },
+      "caseListSha256": "39b972fe5b42e5c0d80223d42bae3089b5711784e0922ce057fe4f5419c0bd63"
+    },
+    {
+      "name": "manual",
+      "pin": {
+        "sha256": "5c6fb72a3d92e1b78741d164e3f0bbbaf265ef9fee31103e134b55a14c886d2a",
+        "stateRoot": "sha256-c3c6fed33e6a02e668c67b05ecc7fee2e6a57febe100980d75bde9c2876cfb03"
+      },
+      "review": "4a5229d6bdc87795f3dbaaddb3d07cf367bc4fdd7d8577030fb04b3d9c7ca80b",
+      "receipts": [
+        "qr_7e8b795d2455445ca4a1f3ba",
+        "qr_31c523df88ca41c8b2ed106a"
+      ],
+      "figures": 4,
+      "orders": 24,
+      "histogram": [
+        1,
+        0,
+        6,
+        8,
+        9
+      ],
+      "alreadyCorrect": 1,
+      "labels": {
+        "exactRestorations": 23,
+        "linksExamined": 96,
+        "redirected": 0
+      },
+      "definitions": {
+        "allFiguresMatch": 24,
+        "ordersWithRedirects": 23,
+        "redirected": 72
+      },
+      "caseListSha256": "f56abfc695a71cd970b32c79af62b87ba3725f61d3ec3d6682bf55ac1cf93541"
+    }
+  ]
+}
