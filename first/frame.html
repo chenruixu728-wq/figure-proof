@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>First edition · Figureproof</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+  <div class="word">
+    <svg width="39" height="30" viewBox="0 0 39 30" aria-hidden="true"><path d="M2 22h14l10-14h11" fill="none" stroke="#ffbe68" stroke-width="4"/><path d="M2 8h14l10 14h11" fill="none" stroke="white" stroke-width="4"/><circle cx="21" cy="15" r="5" fill="#123631" stroke="white" stroke-width="2.5"/></svg>
+    Figureproof <span>First edition</span>
+  </div>
+  <nav aria-label="Review mode">
+    <button id="practice" aria-pressed="true">Tram guide</button>
+    <button id="local" aria-pressed="false">My files</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<noscript><p>Enable JavaScript to review files locally. You can also use the command line in the source ZIP.</p></noscript>
+<div class="lead" id="lead">
+  <div><h1 id="title">Which map belongs here?</h1>
+  <p id="intro">Pick a map for each caption. Compare your choices with a prepared review.</p></div>
+  <button id="watch" class="secondary">See a disagreement <span aria-hidden="true">→</span></button>
+</div>
+<div class="notice" id="notice" role="alert" hidden></div>
+<div class="sr" id="status" role="status" aria-live="polite"></div>
+<section id="choose" aria-labelledby="choose-title" hidden>
+  <div class="pane">
+    <p class="label">No upload</p>
+    <h2 id="choose-title">Start with a copy of your draft</h2>
+    <p>Choose a trusted folder with a Markdown file and its local PNG screenshots. Both reviewers need the same files. Each person should make their choices separately.</p>
+    <div class="actions">
+      <button id="folderButton" class="primary">Choose folder</button>
+      <button id="filesButton" class="secondary">Choose individual files</button>
+      <input id="folder" type="file" multiple webkitdirectory aria-label="Choose folder" hidden>
+      <input id="files" type="file" multiple accept=".md,.markdown,.png" aria-label="Choose individual files" hidden>
+    </div>
+    <p class="small">Individual files work when all images sit beside the guide. Select the folder to keep subfolders.</p>
+    <div id="pickGuide" hidden>
+      <label for="guide">Choose the draft</label>
+      <select id="guide"></select>
+      <button id="start" class="primary">Start review</button>
+    </div>
+  </div>
+  <div class="example">
+    <h2>One caption per picture</h2>
+    <pre>## Account settings
+
+![Email preferences](img/email.png)
+
+## Add a teammate
+
+![Invite panel](img/invite.png)</pre>
+    <p class="small">Use 1–24 distinct pictures, H2 headings and descriptive alt text. No remote images. Up to 512 files, 256 KiB of Markdown, 16 MiB and 6 million pixels per image, 64 MiB and 30 million pixels in total.</p>
+  </div>
+</section>
+<section id="board" aria-label="Picture matching" hidden>
+  <div class="left">
+    <div class="strap"><h2 id="name">Harbour Lines</h2><span id="count"></span></div>
+    <div id="track" aria-hidden="true"></div>
+    <div id="captions" role="group" aria-label="Choose a caption"></div>
+    <div id="prompt"><h3 id="active"></h3><p id="alt"></p></div>
+    <div class="tools">
+      <button id="undo" class="plain" disabled>Undo</button>
+      <button id="clear" class="plain" disabled>Clear choice</button>
+      <button id="restart" class="plain">Start over</button>
+    </div>
+  </div>
+  <div class="right">
+    <div class="strap"><h2 id="pool">Available maps</h2><span>Names hidden</span></div>
+    <div id="tiles" role="group" aria-labelledby="pool"></div>
+    <div class="actions" id="matchActions">
+      <p id="hint"></p>
+      <button id="finish" class="primary" disabled>Compare choices</button>
+    </div>
+  </div>
+</section>
+<section id="exchange" class="pane" aria-labelledby="exchangeTitle" hidden>
+  <p class="label">My files · local review</p>
+  <h1 id="exchangeTitle" tabindex="-1">Keep a record of your choices</h1>
+  <p>Save your review, then compare it with a second review made separately on the same files. The order of the pictures can differ. The comparison uses file contents.</p>
+  <div class="actions">
+    <button id="saveReview" class="primary">Save my review</button>
+    <button id="loadReview" class="secondary">Open second review</button>
+    <input type="file" accept=".json" id="other" aria-label="Choose second review" hidden>
+    <button id="edit" class="plain">Edit my choices</button>
+  </div>
+  <p class="small">The JSON contains a random session ID, a document digest and image digests in both draft and chosen order. Keep it private. A person with matching files can identify them.</p>
+</section>
+<section id="report" aria-labelledby="outcome" hidden>
+  <div class="strap">
+    <p id="condition" class="label"></p>
+    <button id="back" class="plain">Back to my choices</button>
+  </div>
+  <h1 id="outcome" tabindex="-1"></h1>
+  <p id="why"></p>
+  <div id="changes"></div>
+  <div class="actions" id="cases" role="group" aria-label="Scripted practice pairs">
+    <strong>Try a scripted pair</strong>
+    <button id="conflict" class="secondary">Different choices</button>
+    <button id="agree" class="secondary">Both correct</button>
+    <button id="mistake" class="secondary">Same mistake</button>
+  </div>
+  <div id="deliver" hidden>
+    <label id="acceptLine"><input type="checkbox" id="accept">I checked every caption against the agreed pictures.</label>
+    <button id="saveDraft" class="primary" disabled>Save Markdown copy</button>
+    <p id="next" class="small"></p>
+  </div>
+  <details id="details" hidden><summary>Inspect the agreed Markdown and digests</summary>
+    <pre id="copy" tabindex="0" aria-label="Agreed Markdown"></pre>
+    <p>Agreed draft SHA-256</p><code id="fingerprint"></code>
+    <div id="pinBox"><p>Sample Knolo V5 pack SHA-256</p><code id="pin"></code></div>
+  </details>
+</section>
+<div class="bottom">
+  <div><b id="noteTitle">Why hide the filenames?</b>
+    <p id="note">An old filename can suggest the wrong answer. This exercise also hides the current placements. Two people can still make the same mistake.</p></div>
+  <details><summary>How does this become a Knolo pack?</summary>
+    <p>Start with a second review of the same draft. Resolve any disagreements. Check the pictures yourself before choosing a reference. Keep private files local.</p>
+    <p>The browser only compares records. From the installed source folder, replay the original exercise or use your own trusted files.</p>
+    <pre>node first/check.mjs --demo
+
+node first/check.mjs draft.md one.json two.json --save-as agreed.md
+node figure.mjs freeze agreed.md new-pack</pre>
+    <p>For the tram guide, the replay builds the same pack as the checked edition and verifies both Knolo lookups. The receipts establish which records were retrieved. They cannot tell if the editor chose the right picture.</p>
+  </details>
+</div>
+</main>
+<footer class="wrap">
+  <span>Figureproof · Apache-2.0 · Runs on this device</span>
+  <details><summary>Software notices</summary><pre tabindex="0" aria-label="Bundled license text">@@NOTICES@@</pre></details>
+</footer>
+<dialog id="viewer" aria-labelledby="largeTitle">
+  <div class="strap"><h2 id="largeTitle">Picture</h2><button id="close" class="secondary">Close</button></div>
+  <div class="large" tabindex="0" role="region" aria-label="Enlarged picture"><img id="full" alt=""></div>
+  <div class="actions"><button id="zoom" class="secondary">Actual size</button><button id="use" class="primary">Choose this picture</button></div>
+</dialog>
+<script type="application/json" id="sample">@@DATA@@</script>
+<script>@@CODE@@</script>
+</body></html>

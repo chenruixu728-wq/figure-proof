@@ -6,15 +6,19 @@
 
 The [TRACE maintainer](https://github.com/kushagrathisside/TRACE/commit/8f2589621268b4c4c27cb196bfb33bbf5bfc6355) corrected three screenshot paths. Using a Knolo pack made from the later edition, a second editor can reproduce the exact 17,070-byte README from the earlier folder. Replace an image under the same name and the tool refuses the old repair. [See what the two receipts establish and repeat the comparison](gallery/README.md).
 
-**[Try your own files offline](https://chenruixu728-wq.github.io/figure-proof/workbench.html)** · In the fictional tram guide, choose **Wrong downloads**. The illustrations are correct, yet the transfer download leads to a bridge. Choose **Swapped maps** and test the proposed edit. Then compare two Markdown guides on your own device. The [workbench](workbench/index.html) and [TRACE case](gallery/index.html) in the ZIP both open locally.
-
-The bundled guide uses five records checked against Knolo during the build. Your own guides use a reference you choose. [What each check means](workbench/README.md).
+| What do you have? | Try this |
+| --- | --- |
+| A first draft with no approved copy | [Match five maps to their captions](https://chenruixu728-wq.github.io/figure-proof/first.html). Inspect a disagreement, a correction and a mistake both readers share. Then review your own PNG screenshots. |
+| Two editions of a guide | [Compare them offline](https://chenruixu728-wq.github.io/figure-proof/workbench.html). Try **Wrong downloads**. The illustrations are correct, yet the transfer link leads to a bridge. |
+| A handoff from another editor | [Recreate the TRACE fix](https://chenruixu728-wq.github.io/figure-proof/gallery.html) and test what happens when a screenshot changes. |
 
 ![The white transfer ring is missing from the submitted diagram. Both files open.](docs/review.png)
 
 ## Try it offline
 
-Extract the ZIP and open `workbench/index.html` for the live comparison. Two earlier walkthroughs explain why a pin and an independent review both matter.
+Extract the ZIP and open [first/index.html](first/index.html), [workbench/index.html](workbench/index.html) or [gallery/index.html](gallery/index.html) in a browser. Your files stay on your device. [Make a first edition](first/README.md) or [compare two guides](workbench/README.md).
+
+Two short walkthroughs explain why the source of the approved edition matters.
 
 1. In **[proof.html](proof.html)** choose **Try a bad baseline**. The submitted guide becomes its own reference. The misplaced figures now pass and both Knolo lookups still verify. A reviewer needs an independently chosen edition.
 2. In **[handoff.html](handoff.html)** choose **What if I edit the definitions?** Both repairs fix every picture. One quietly redirects two text links. Switch to **User manual**, then **Swap two files**. The old edit would now undo a correction.
@@ -27,12 +31,15 @@ Tested on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. The first command 
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-npm run reproduce
 npm run gallery
+npm run first
+npm run reproduce
 npm test
 ```
 
 `gallery` rechecks the recorded TRACE lookups offline. To also compare the real files from GitHub, opt in with `npm run gallery -- --public`. The [local option](gallery/README.md#repeat-it) accepts two folders instead.
+
+`first` [replays two first editions](first/README.md#replay-both-examples) without using a prior guide to choose the edits. Scripted Chrome and Edge exports restore this project's four-screenshot manual and its Knolo pack. The tram exercise includes a shared mistake. A receipt can verify retrieval even when two people picked the wrong picture.
 
 `reproduce` verifies the [V5 edition and two native receipt bundles](pack), repeats the [bad baseline control](control/comparison.json), compares both repair strategies and checks a handoff in a fresh directory. It also tests changed prose and images. No model or remote index is involved.
 
