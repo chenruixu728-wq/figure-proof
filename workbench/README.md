@@ -15,7 +15,7 @@ The draft is editable. The sample reference comes from the five plate records re
 
 Choose **My own files**. For each version, select a small folder containing the Markdown and assets. Choose the correct document if several are present. When the images sit beside the document, you can also select them together with **Choose files**. Opening a folder exposes its file list to this page. Make a small, clean copy first.
 
-Use UTF-8, unique level-two headings, one illustration per illustrated section and meaningful alt text. Paths start at the folder containing each selected Markdown file. A copied file with a new name can still match. Keeping an old name does not hide changed bytes.
+Use UTF-8, unique level-two headings and meaningful alt text. A heading may cover a gallery. Use a separate line and distinct alt text for each image. The order of pictures within that section matters. A caption change or extra picture blocks automatic relinking. Paths start at the folder containing each selected Markdown file. A copied file with a new name can still match. Keeping an old name does not hide changed bytes.
 
 The page reads Markdown and referenced picture bytes on this device. User images are hashed without being rendered. No remote image is fetched. The JSON report can include file names, link targets, headings, alt text and hashes. The proposed Markdown contains your original content. Treat both as private if the source is private.
 

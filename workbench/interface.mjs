@@ -32,7 +32,8 @@ const preset={
 const printable={ misplaced:'Illustration belongs elsewhere', alt:'Alt text changed', changed:'Unrecognized bytes',
   path:'Invalid local path', variant:'Query or fragment', external:'External image', spelling:'File name differs in case or spelling',
   missing:'File not included', format:'Unknown image format', size:'File exceeds 16 MiB', empty:'Empty file',
-  unexpected:'New heading', omitted:'Missing heading', 'multiple-figures':'More than one picture under a heading',
+  unexpected:'New heading', omitted:'Missing heading', 'gallery-caption':'Give each picture under this heading distinct alt text',
+  'gallery-line':'Put each picture on its own line', 'reserved-heading':'Remove the reserved figure number suffix',
   'duplicate-heading':'Repeated heading', 'missing-heading':'Missing level-two heading', 'unresolved-markup':'Unresolved image markup',
   'no-figures':'No Markdown images', 'html-image':'HTML image needs review' };
 const describe=k=>printable[k]??k.replaceAll('-',' ');

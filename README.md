@@ -1,14 +1,14 @@
 # Figureproof
 
-**Five images load. A rider still misses the connection.**
+**All three screenshots load. All three are in the wrong place.**
 
-The transfer map in a fictional tram guide shows a bridge. The same five files are present in the approved and submitted editions. Which two references should the editor change, and can someone else check the fix before publishing?
+[Try a real README repair](https://chenruixu728-wq.github.io/figure-proof/gallery.html) · [Watch the 56-second demo](https://chenruixu728-wq.github.io/figure-proof/) · [Read the transcript](docs/walkthrough.md) · [Download the ZIP](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip)
 
-[Watch the 56-second demo](https://raw.githubusercontent.com/chenruixu728-wq/figure-proof/main/docs/walkthrough.mp4) · [Read the transcript](docs/walkthrough.md) · [Download the ZIP](https://github.com/chenruixu728-wq/figure-proof/archive/refs/heads/main.zip)
+The [TRACE maintainer](https://github.com/kushagrathisside/TRACE/commit/8f2589621268b4c4c27cb196bfb33bbf5bfc6355) corrected three screenshot paths. Using a Knolo pack made from the later edition, a second editor can reproduce the exact 17,070-byte README from the earlier folder. Replace an image under the same name and the tool refuses the old repair. [See what the two receipts establish and repeat the comparison](gallery/README.md).
 
-**[Open the English workbench](https://chenruixu728-wq.github.io/figure-proof/workbench.html)** · Choose **Wrong downloads**. The illustrations are now correct, yet the transfer download still leads to a bridge. Choose **Swapped maps** and test the proposed edit. Then compare two Markdown guides of your own, entirely in your browser. The [standalone file](workbench/index.html) in the ZIP works offline.
+**[Try your own files offline](https://chenruixu728-wq.github.io/figure-proof/workbench.html)** · In the fictional tram guide, choose **Wrong downloads**. The illustrations are correct, yet the transfer download leads to a bridge. Choose **Swapped maps** and test the proposed edit. Then compare two Markdown guides on your own device. The [workbench](workbench/index.html) and [TRACE case](gallery/index.html) in the ZIP both open locally.
 
-The bundled guide uses five records checked against Knolo during the build. Your own guides use a reference you choose. [What each check means and how to reproduce it](workbench/README.md).
+The bundled guide uses five records checked against Knolo during the build. Your own guides use a reference you choose. [What each check means](workbench/README.md).
 
 ![The white transfer ring is missing from the submitted diagram. Both files open.](docs/review.png)
 
@@ -28,8 +28,11 @@ Tested on Windows x64 with Node 20.20.2, 22.14.0 and 26.13.1. The first command 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run reproduce
+npm run gallery
 npm test
 ```
+
+`gallery` rechecks the recorded TRACE lookups offline. To also compare the real files from GitHub, opt in with `npm run gallery -- --public`. The [local option](gallery/README.md#repeat-it) accepts two folders instead.
 
 `reproduce` verifies the [V5 edition and two native receipt bundles](pack), repeats the [bad baseline control](control/comparison.json), compares both repair strategies and checks a handoff in a fresh directory. It also tests changed prose and images. No model or remote index is involved.
 
@@ -42,7 +45,7 @@ Both methods restore every figure in every order. These totals count repeated li
 
 ## Review another guide
 
-Use one picture per unique level-two heading. Keep the images beneath each Markdown file's own directory. Freeze a trusted edition and record its printed SHA-256 separately. For the sample below, the expected value is [already recorded](edition.json).
+Use unique level-two headings. For several pictures under a heading, put each on its own line with distinct alt text. Their positions count. Keep the images beneath each Markdown file's own directory. Freeze a trusted edition and record its printed SHA-256 separately. For the sample below, the expected value is [already recorded](edition.json).
 
 ```sh
 node figure.mjs freeze sample/approved.md runs/my-edition
@@ -52,7 +55,7 @@ node figure.mjs check sample/proposal.md --json
 
 The middle command intentionally exits **1** because the original needs review. The last one uses the equivalent bundled edition and exits **0**. With your own guide, supply both `--pack` and `--pin` to every check. Use new output names.
 
-- `match` means each heading, parsed alt text and local image digest agrees. Whole sections may move.
+- `match` means each heading, position within a gallery, parsed alt text and local image digest agrees. Whole sections may move.
 - `relink` means there is one unambiguous repair. Only inline URL spans or supported image labels change. A second parse rechecks every figure, every ordinary link destination and each definition.
 - `review` leaves the decision to an editor. Both `review` and `relink` exit 1. Input, verification or export errors exit **2**.
 

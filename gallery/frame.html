@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Three misplaced screenshots · Figureproof</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#103448"/><path d="M6 20L13 13L23 23L30 16" stroke="#6af4d0" stroke-width="3" fill="none"/><path d="M6 14L13 21L23 11L30 18" stroke="#ff996f" stroke-width="3" fill="none"/><circle cx="18" cy="17" r="4" fill="white" stroke="#103448" stroke-width="2"/></svg>Figureproof</div>
+  <nav aria-label="Source links"><a href="#check">Verify locally</a><a href="@@SOURCE@@" target="_blank" rel="noreferrer">Original fix ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="eyebrow hero">Case study &nbsp;/&nbsp; TRACE &nbsp;·&nbsp; 10 July 2026</p>
+  <h1>Three screenshots load.<br>All three are misplaced.</h1>
+  <p class="lead">The admin view appears beside a student caption. A check for missing files passes. Can a second editor recover the actual fix without seeing the corrected README?</p>
+  <noscript>Open the project README for the offline command and both commit IDs. This diagram needs JavaScript.</noscript>
+  <section class="demo" aria-label="Screenshot comparison">
+    <nav class="tools" aria-label="Select an edition">
+      <div class="modes" role="group" aria-label="Replay this example">
+        <button data-mode="before" aria-pressed="true">Original</button>
+        <button data-mode="fixed" aria-pressed="false">Apply repair</button>
+        <button data-mode="stale" aria-pressed="false">Replace a file</button>
+      </div>
+      <div id="count" class="tag"></div>
+    </nav>
+    <div class="labels"><span>README caption</span><span>Approved file</span></div>
+    <div class="map">
+      <div id="captions" class="items"></div>
+      <svg viewBox="0 0 240 240" preserveAspectRatio="none" id="routes" aria-hidden="true"></svg>
+      <div id="targets" class="items"></div>
+    </div>
+    <div class="legend"><span>Follow a line to see which file the draft uses. Select a caption to inspect it.</span></div>
+    <div class="verdict" role="status" aria-atomic="true"><div><h2 id="outcome"></h2><p id="summary"></p></div>
+    <div class="edit"><span id="where"></span><code id="diff"></code></div></div>
+  </section>
+  <section class="fact">
+    <div><p class="eyebrow">The reference</p><h2>Who decides which picture belongs?</h2></div>
+    <div><p>For this reconstruction, the later TRACE commit supplied the reference. Figureproof recorded the three captions, positions and file digests in a Knolo pack. A second process received the review, the earlier README and its images. It wrote its proposal before reading the later README.</p>
+    <p>All 17,070 bytes matched the published correction. Five ordinary links stayed intact. The author had already fixed the bug. This replay tests whether that decision travels intact between editors.</p>
+    <p class="meta"><a href="@@PARENT@@" target="_blank" rel="noreferrer">Before · cbe6cda ↗</a> <a href="@@SOURCE@@" target="_blank" rel="noreferrer">After · 8f25896 ↗</a></p></div>
+  </section>
+  <section class="audit" id="check" aria-labelledby="checkTitle">
+    <p class="eyebrow">Independent checks</p>
+    <h2 id="checkTitle">What does each check cover?</h2>
+    <details>
+      <summary>1 &nbsp; Inspect both Knolo lookups</summary>
+      <p>The build mounted the pinned V5 pack in a fresh MCP process, verified both redacted receipts with the Knolo CLI and retrieved the matching objects. These are the recorded results. This browser does not run Knolo.</p>
+      <div id="evidence"></div>
+      <button id="packet">Save the review (.json)</button>
+      <p>With the project ZIP extracted and dependencies installed, <code>npm run gallery</code> repeats these lookups offline. A receipt verifies a query against an edition. It cannot establish that the editor chose the right edition.</p>
+    </details>
+    <details>
+      <summary>2 &nbsp; Repeat the full comparison</summary>
+      <p>Use the command below from the extracted project. The public check reads the original Markdown and PNGs, verifies their digests and rebuilds the edit. It then compares the proposal with the later README and tests a same-name file replacement.</p>
+      <pre>npm ci --ignore-scripts --no-audit --no-fund
+npm run gallery -- --public</pre>
+      <p>Already have both snapshots? Use <code>npm run gallery -- --local BEFORE_DIR AFTER_DIR</code> instead. All files stay on your device.</p>
+      <a href="https://github.com/chenruixu728-wq/figure-proof/tree/main/gallery" rel="noreferrer" target="_blank">Project instructions ↗</a>
+    </details>
+    <details>
+      <summary>3 &nbsp; Rebuild the exact file in this browser</summary>
+      <p>Use the original <a href="@@TREE@@" target="_blank" rel="noreferrer">TRACE snapshot ↗</a>. Select its README.md and three PNGs together, or add the files in separate batches. This checks the recorded byte digests and applies the three saved edits locally. No files are uploaded.</p>
+      <label for="files">Choose the original four files</label>
+      <input type="file" id="files" multiple accept=".png,.md">
+      <ol id="checks"></ol>
+      <p id="checked" role="status"></p>
+      <div class="file-actions"><button id="save" disabled>Save corrected copy</button><button id="clear">Clear files</button></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>Figureproof &nbsp; / &nbsp; Apache-2.0</span><span>Independent replay of <a href="@@SOURCE@@" target="_blank" rel="noreferrer">kushagrathisside/TRACE ↗</a></span></footer>
+<script type="application/json" id="record">@@PAYLOAD@@</script>
+<script>@@CODE@@</script>
+</body></html>

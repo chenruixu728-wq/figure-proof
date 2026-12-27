@@ -1,6 +1,6 @@
 # Reproduce the review
 
-[Walkthrough](../README.md) · [中文](zh.md) · [Delivered edition](../pack) · [Negative control](../control/comparison.json) · [Portable reviews](handoff.md)
+[Walkthrough](../README.md) · [Delivered edition](../pack) · [Negative control](../control/comparison.json) · [Portable reviews](handoff.md)
 
 ## Verify with the official CLI
 
@@ -78,10 +78,10 @@ To repeat the browser checks with a local Chrome installation and a separately i
 
 ## Scope
 
-- Use a trusted local directory with UTF-8 Markdown up to 2 MiB. Freeze 1–24 figures. A checked document may contain at most 64 figure references. Use one figure per unique top-level H2 and keep headings and alt text nonempty and on a single line. A new H1 ends the previous slot. Keep heading text within 100 UTF-16 code units and alt text and URLs within 180 each.
+- Use a trusted local directory with UTF-8 Markdown up to 2 MiB. Freeze 1–24 figures. A checked document may contain at most 64 figure references. Use unique top-level H2 headings and keep headings and alt text nonempty and on a single line. Within a gallery, use separate lines and distinct alt text. The slot includes the image position and group size, e.g. `Setup [figure 2/3]`. That suffix is reserved. Subheadings do not reset numbering. A new H1 ends the previous slot. Keep each slot including its suffix within 100 UTF-16 code units and alt text and URLs within 180 each.
 - Use relative, case-exact file paths beneath the document directory. Supported extensions are PNG, JPG, JPEG, GIF, WebP, SVG and AVIF. Files must be nonempty and at most 16 MiB each. The HTML view embeds up to 16 MiB of unique preview data. No remote resources are fetched.
 - For URL replacement use simple untitled inline images such as `![Transfer ring](art/exchange.svg)`. For a full reference such as `![Transfer ring][transfer]`, the editor changes only the use-site label. Automatic label edits require a single line, a unique untitled definition and a plain label of 1–80 Unicode letters, marks, numbers, underscores, periods or hyphens. No automatic conversion between syntaxes. Shortcuts, collapsed references, ambiguous definitions and titled references stay manual if they would need changes.
-- Raw HTML image markup, multiple figures per slot, duplicate headings, missing sections, links outside the document tree, symbolic links, query strings and fragments require review. Custom Markdown dialects and dynamic templates are outside scope.
+- Raw HTML image markup, ambiguous gallery captions, duplicate headings, missing sections, links outside the document tree, symbolic links, query strings and fragments require review. Custom Markdown dialects and dynamic templates are outside scope.
 - Identical pictures encoded differently have different bytes and need review. Byte comparison cannot establish image validity, accessibility, accuracy or visual quality. This is an editorial check for trusted documents. It does not sandbox untrusted content. A proposal can include the entire source, and a report can include copies of local images.
 
 ## Reuse and credits
