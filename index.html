@@ -257,12 +257,17 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
 @media(max-width:380px){.quick .new-case{padding:8px 7px}.nav .try-top{font-size:13px}}
 </style>
 <noscript><style>.js-only,.try,.chapters,.poster,.quick{display:none!important}.cap{display:none!important}.player video{visibility:visible!important}</style></noscript>
+<style>
+.release p .rep-inline{display:inline;min-height:0;padding:0;font-size:inherit}
+@media(min-width:861px) and (max-width:1110px){.quick{gap:10px 18px}.quick a{font-size:14px}}
+@media(max-width:860px){.quick>.new-case{grid-column:1 / -1}}
+</style>
 </head>
 <body class="knolo">
 <div class="wrap">
 <header>
 <div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#0d3047"/><path stroke="#84ecd0" stroke-width="4" d="M0 19H40M20 0V40"/><circle cx="20" cy="19" r="8" fill="#fff" stroke="#0d3047" stroke-width="3"/></svg> Figureproof</div>
-<nav aria-label="Project" class="nav"><a class="try-top js-only" href="gallery.html">Try a fix ↗</a><a class="guide" href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/docs/handoff.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/figure-proof/tree/0accecb359389a8577e500f2d380abadca5b3331">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/figure-proof/archive/0accecb359389a8577e500f2d380abadca5b3331.zip" title="Download tested revision 0accecb"><span class="dl-word">Download </span>ZIP ↓</a></nav>
+<nav aria-label="Project" class="nav"><a class="try-top js-only" href="gallery.html">Try a fix ↗</a><a class="guide" href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/docs/handoff.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/figure-proof/tree/28a8ae94ba832ab84d5688be1823c96de83f2ca7">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/figure-proof/archive/28a8ae94ba832ab84d5688be1823c96de83f2ca7.zip" title="Download tested revision 28a8ae9"><span class="dl-word">Download </span>ZIP ↓</a></nav>
 </header>
 <main>
 <section class="hero" aria-label="Video and chapters">
@@ -289,7 +294,7 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
 <nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Bridge or transfer?<i aria-hidden="true">↗</i></button><button class="jump" data-time="20.68"><span>0:21</span>Follow the download<i aria-hidden="true">↗</i></button><button class="jump" data-time="32.2"><span>0:32</span>Test every order<i aria-hidden="true">↗</i></button><button class="jump" data-time="44.72"><span>0:45</span>Reject an outdated edit<i aria-hidden="true">↗</i></button></nav>
 </div>
 </section>
-<nav class="quick" aria-label="Explore the demo"><a class="new-case" href="gallery.html">Replay the TRACE fix →</a><a class="earlier" href="workbench.html">Try your own files →</a><a href="#orders">Try every order ↓</a><a href="#pin">Check the reference ↓</a></nav>
+<nav class="quick" aria-label="Explore the demo"><a class="new-case" href="gallery.html">Replay the TRACE fix →</a><a class="rep-view" href="first.html">Match five maps →</a><a class="earlier" href="workbench.html">Compare guides →</a><a href="#orders">Try 120 orders ↓</a><a href="#pin">Test the reference ↓</a></nav>
 <noscript><p class="note">The full video and transcript work without scripts. Enable JavaScript for the hands-on examples, or download the source ZIP.</p></noscript>
 <section class="try" id="lab" aria-labelledby="experiment">
 <div class="section-intro"><div class="eyebrow">01 · A shared reference</div><h2 id="experiment">Which fix would you ship?</h2><p>Two pictures have traded places. Both fixes put them back. See what happens to a reader who downloads the transfer map.</p></div>
@@ -309,7 +314,7 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
   <h2 id="orders-title">Trade any two figures.</h2>
   <p>Pick two tiles to swap the images. A reader can still open every file. Compare the two repairs to see which downloads change.</p>
   <p class="note">The tram guide has 120 possible orders. The illustrated manual has 24. Each picture in these examples shares a reference with one text link.</p>
-  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/handoff/comparison.json">Published results ↗</a>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/handoff/comparison.json">Published results ↗</a>
  </div>
  <div>
   <div class="bar doc-switch">
@@ -346,7 +351,7 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
    <summary>Why are there 696 download checks?</summary>
    <p>The five tram links are checked in 120 orders. The four manual links are checked in 24. That makes 600 + 96 checks per repair strategy. Many checks use the same link.</p>
    <p>For each document, the browser computes a SHA-256 digest of the ordered case list. It compares that digest with the result from the original parser. Both procedures use the same two constructed examples.</p>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/scripts/compare-repairs.mjs">Original comparison ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/sample/references-swapped.md">Tram submission ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/docs/submission.md">Manual submission ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/scripts/compare-repairs.mjs">Original comparison ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/sample/references-swapped.md">Tram submission ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/docs/submission.md">Manual submission ↗</a></div>
   </details>
  </div>
 </section>
@@ -355,7 +360,7 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
   <div class="eyebrow">03 · A control experiment</div>
   <h2 id="pin-title">Who picked the reference?</h2>
   <p>Keep the same tram guide and change only the source of approval. Both Knolo lookups verified in the local run. Only one reference catches the swapped maps.</p>
-  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/control/comparison.json">Read both query records ↗</a>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/control/comparison.json">Read both query records ↗</a>
  </div>
  <div>
   <div class="groupline" role="group" aria-label="Choose a recorded reference" id="pins">
@@ -370,33 +375,35 @@ figcaption{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16p
    <div class="bar changed"><button id="file-toggle" class="switch" aria-pressed="false">Swap the screenshot files</button><span class="smallcaps">Manual · 4 pictures</span></div>
    <div id="recheck" role="status" aria-atomic="true"></div>
    <p class="note">This is a replay of the manual example in the offline handoff desk. The real check reads all four local images again before offering the repair.</p>
-   <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/docs/handoff.md">Follow the handoff ↗</a>
+   <a class="footlink" href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/docs/handoff.md">Follow the handoff ↗</a>
   </details>
   <details class="fold" id="reproduce">
    <summary>Replay with the Knolo CLI and both packs</summary>
    <p>Extract the source ZIP. From its root, install the locked dependencies and run the local checks. Tested with Node 20.20.2, 22.14.0 and 26.13.1 on Windows x64.</p>
    <code class="cmd">npm ci --ignore-scripts --no-audit --no-fund
+npm run gallery
+npm run first
 npm run reproduce
 npm test</code>
    <p>To verify and cite the first binding receipt separately, use the installed CLI.</p>
    <code class="cmd">npx --no-install knolo receipt verify pack/evidence/sheet.receipt.json --pack pack/sheet.v5
 npx --no-install knolo receipt cite pack/evidence/sheet.receipt.json --pack pack/sheet.v5</code>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/tree/0accecb359389a8577e500f2d380abadca5b3331/pack">Packs and receipts ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/docs/proof.md">Reproduction notes ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/figure-proof/tree/28a8ae94ba832ab84d5688be1823c96de83f2ca7/pack">Packs and receipts ↗</a><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/docs/proof.md">Reproduction notes ↗</a></div>
   </details>
  </div>
 </section>
 
 <section id="revision" class="release" aria-labelledby="revision-title">
- <div><div class="smallcaps">In this download · 0accecb</div>
- <h2 id="revision-title">Can you recover the exact fix?</h2>
- <p>All three screenshots in a TRACE guide opened. Each was in the wrong place. A Knolo pack from the corrected edition lets a second editor reproduce all 17,070 bytes from the old files. Swap a file under the same name and see why that repair must stop.</p></div>
- <nav aria-label="Release files"><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/gallery/README.md">How it works ↗</a>
- <a href="https://github.com/chenruixu728-wq/figure-proof/commit/0accecb359389a8577e500f2d380abadca5b3331">See the changes ↗</a>
+ <div><div class="smallcaps">In this download · 28a8ae9</div>
+ <h2 id="revision-title">What if nobody has approved the draft?</h2>
+ <p><a class="rep-inline" href="first.html">Match the maps to the captions</a> before seeing the original placements. Compare two reviews, then try a mistake both readers made. Two scripted browser sessions also rebuild the illustrated manual and its four-card Knolo pack.</p></div>
+ <nav aria-label="Release files"><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/first/README.md">Replay both examples ↗</a>
+ <a href="https://github.com/chenruixu728-wq/figure-proof/commit/28a8ae94ba832ab84d5688be1823c96de83f2ca7">See the changes ↗</a>
  <a href="https://github.com/chenruixu728-wq/figure-proof/archive/309ef13ce734998ec8e899f5bbfa7914223218f9.zip">Submitted ZIP · 309ef13 ↓</a></nav>
 </section>
 <details id="script"><summary>English transcript<span class="js-only"> · jump to a line</span></summary><noscript><ol class="reading-only"><li><span class="mono">0:00</span> Every picture loads. So why did we miss our train?</li><li><span class="mono">0:04</span> Look closely. On the left, the tracks cross on a bridge.</li><li><span class="mono">0:07</span> Only the white ring means you can transfer.</li><li><span class="mono">0:11</span> Figureproof checks the pictures against an approved guide.</li><li><span class="mono">0:14</span> A pinned Knolo pack pairs each heading with the right image.</li><li><span class="mono">0:19</span> Two fixes look right.</li><li><span class="mono">0:21</span> Change the shared definitions, and every picture lands in place.</li><li><span class="mono">0:24</span> But click the transfer map, and you’ll download the bridge.</li><li><span class="mono">0:28</span> Change just the image labels, and every download stays intact.</li><li><span class="mono">0:32</span> We tested all one hundred and forty-four arrangements across two guides.</li><li><span class="mono">0:37</span> Here’s the same problem in our own manual.</li><li><span class="mono">0:40</span> The author swaps two screenshots, keeping the same file names.</li><li><span class="mono">0:45</span> Both Knolo receipts still verify.</li><li><span class="mono">0:47</span> But the old fix would now break the guide.</li><li><span class="mono">0:50</span> Figureproof stops the edit.</li><li><span class="mono">0:53</span> You can replay these checks offline.</li></ol></noscript><button class="cap" data-time="0.0"><span>0:00</span>Every picture loads. So why did we miss our train?</button><button class="cap" data-time="3.64"><span>0:04</span>Look closely. On the left, the tracks cross on a bridge.</button><button class="cap" data-time="7.48"><span>0:07</span>Only the white ring means you can transfer.</button><button class="cap" data-time="10.56"><span>0:11</span>Figureproof checks the pictures against an approved guide.</button><button class="cap" data-time="14.12"><span>0:14</span>A pinned Knolo pack pairs each heading with the right image.</button><button class="cap" data-time="18.56"><span>0:19</span>Two fixes look right.</button><button class="cap" data-time="20.68"><span>0:21</span>Change the shared definitions, and every picture lands in place.</button><button class="cap" data-time="24.48"><span>0:24</span>But click the transfer map, and you’ll download the bridge.</button><button class="cap" data-time="28.28"><span>0:28</span>Change just the image labels, and every download stays intact.</button><button class="cap" data-time="32.2"><span>0:32</span>We tested all one hundred and forty-four arrangements across two guides.</button><button class="cap" data-time="37.04"><span>0:37</span>Here’s the same problem in our own manual.</button><button class="cap" data-time="40.16"><span>0:40</span>The author swaps two screenshots, keeping the same file names.</button><button class="cap" data-time="44.72"><span>0:45</span>Both Knolo receipts still verify.</button><button class="cap" data-time="47.32"><span>0:47</span>But the old fix would now break the guide.</button><button class="cap" data-time="50.4"><span>0:50</span>Figureproof stops the edit.</button><button class="cap" data-time="52.52"><span>0:53</span>You can replay these checks offline.</button></details>
 </main>
-<footer><span class="credit">Figureproof <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/figure-proof/tree/0accecb359389a8577e500f2d380abadca5b3331">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/figure-proof/blob/0accecb359389a8577e500f2d380abadca5b3331/docs/handoff.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
+<footer><span class="credit">Figureproof <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/figure-proof/tree/28a8ae94ba832ab84d5688be1823c96de83f2ca7">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/figure-proof/blob/28a8ae94ba832ab84d5688be1823c96de83f2ca7/docs/handoff.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
 </div>
 <script>
 'use strict';
