@@ -12,6 +12,14 @@ In the [earlier TRACE README](https://github.com/kushagrathisside/TRACE/blob/cbe
 
 This is a retrospective test. We used the later edition to make the reference pack. The receiver gets the earlier files and a review containing that pack. The test checks whether the handoff is sufficient to reconstruct the known change. It cannot tell which screenshot depicts a student without the reference.
 
+## Remove a line
+
+[Try the omission exercise](https://chenruixu728-wq.github.io/figure-proof/gallery.html#omit). Start with the corrected edition and remove the reference on line 61. Both remaining pictures open. The old position labels change from 1/3 and 3/3 to 1/2 and 2/2. A literal comparison reports all three old positions as absent.
+
+Figureproof checks the surviving caption and file pairs against the cards retrieved from the verified pack. They occur in the same order under the same heading. The local report identifies **Student Interface 2** and its approved path, `screenshots/screenshot3.png`. An editor still needs to decide whether to restore it.
+
+This is a simulated omission. The upstream fix and the downloadable review cover the original swap. The offline exercise checks three one-line deletions using the recorded captions and file digests. The optional two-folder replay repeats them on temporary copies of the actual corrected README and local images.
+
 ## Repeat it
 
 From the project root with Node 20.20.2 or newer, install the locked dependencies once.

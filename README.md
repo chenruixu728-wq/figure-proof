@@ -11,6 +11,7 @@ The [TRACE maintainer](https://github.com/kushagrathisside/TRACE/commit/8f258962
 | A first draft with no approved copy | [Match five maps to their captions](https://chenruixu728-wq.github.io/figure-proof/first.html). Inspect a disagreement, a correction and a mistake both readers share. Then review your own PNG screenshots. |
 | Two editions of a guide | [Compare them offline](https://chenruixu728-wq.github.io/figure-proof/workbench.html). Try **Wrong downloads**. The illustrations are correct, yet the transfer link leads to a bridge. |
 | A handoff from another editor | [Recreate the TRACE fix](https://chenruixu728-wq.github.io/figure-proof/gallery.html) and test what happens when a screenshot changes. |
+| A gallery that got shorter | [Remove one line from the repaired copy](https://chenruixu728-wq.github.io/figure-proof/gallery.html#omit). The editor sees which caption is missing even though the PNG is still on disk. |
 
 ![The white transfer ring is missing from the submitted diagram. Both files open.](docs/review.png)
 

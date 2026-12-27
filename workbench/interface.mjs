@@ -32,7 +32,8 @@ const preset={
 const printable={ misplaced:'Illustration belongs elsewhere', alt:'Alt text changed', changed:'Unrecognized bytes',
   path:'Invalid local path', variant:'Query or fragment', external:'External image', spelling:'File name differs in case or spelling',
   missing:'File not included', format:'Unknown image format', size:'File exceeds 16 MiB', empty:'Empty file',
-  unexpected:'New heading', omitted:'Missing heading', 'gallery-caption':'Give each picture under this heading distinct alt text',
+  unexpected:'Unmatched position', omitted:'Reference position not found',
+  'check-position':'Check this position in the revised gallery', 'gallery-caption':'Give each picture under this heading distinct alt text',
   'gallery-line':'Put each picture on its own line', 'reserved-heading':'Remove the reserved figure number suffix',
   'duplicate-heading':'Repeated heading', 'missing-heading':'Missing level-two heading', 'unresolved-markup':'Unresolved image markup',
   'no-figures':'No Markdown images', 'html-image':'HTML image needs review' };
@@ -139,17 +140,32 @@ function render(result,ref,draft) {
   } else if(decision==='relink') {
     put('decision','Change '+count(edits.length,'image reference')+'.');
     put('reason','Every image is present. The proposal restores each picture to its heading and leaves the text links and definitions alone.');
+  } else if(r.galleries?.length) {
+    const gaps=r.galleries.reduce((n,g)=>n+g.missing.length,0);
+    put('decision',gaps===1?'One image reference is missing.':gaps+' image references are missing.');
+    put('reason','In each gallery identified below, the remaining captions and pictures still match in order. Check whether the omissions were intentional.');
+  } else if(r.issues.some(i=>i.issue==='gallery-size')) {
+    put('decision','The number of pictures changed.');
+    put('reason','The two lists cannot be lined up with confidence. Check the captions, order and files before making any edits.');
   } else {
     put('decision','Review before editing.');
     put('reason','There is no unambiguous swap to offer. Check the items below. No proposal was made.');
   }
-  $('stats').append(el('span',r.readable+' / '+r.approved+' readable','token'),
+  $('stats').append(el('span',r.readable+' / '+r.seen+' readable','token'),
     el('span',r.bagMatches?'Same set of image bytes':'Image set differs','token'),
     el('span',stable?count(links.length,'link')+' unchanged':'Check links','token'));
   if (!own && misplaced.length) renderSample(misplaced[0]);
   for (const link of moved) difference('L'+link.line+' · '+link.name,link.before,link.after,'Reference → draft');
-  for (const issue of r.issues)
-    difference((issue.line?'L'+issue.line:issue.slot)+' · '+describe(issue.issue));
+  for (const g of r.galleries??[]) difference(g.heading+' · '+g.retained+' of '+g.approved+' retained',
+    undefined,undefined,'Caption, exact image bytes and relative order agree.');
+  for (const issue of r.issues) {
+    if(issue.issue==='gallery-size') {
+      difference(issue.slot+' · Check the group',undefined,undefined,
+        'The reference has '+count(issue.approved,'picture')+' and the draft has '+issue.submitted+'. Check the group before assigning positions.');
+    } else if(issue.issue==='omitted' && issue.alt) {
+      difference('Omitted · '+issue.alt,issue.url,undefined,'Approved position · '+issue.slot);
+    } else difference((issue.line?'L'+issue.line:issue.slot)+' · '+describe(issue.issue));
+  }
   let editIndex=0;
   for (const row of r.findings) {
     if (!row.flags.length) continue;
@@ -173,6 +189,7 @@ function render(result,ref,draft) {
   for(const row of r.findings) {
     const p=ref.plates.find(s=>s.slot===row.slot);
     figures.append(el('h4','L'+row.line+' · '+row.slot));
+    if(row.draftSlot) info(figures,'Draft position',row.draftSlot);
     info(figures,'Draft file',row.url);
     info(figures,'Observed SHA-256',row.observed||'unavailable');
     info(figures,'Expected SHA-256',row.expected||'no reference');

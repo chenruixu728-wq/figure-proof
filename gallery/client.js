@@ -8,14 +8,15 @@ const tag = (name, text='', style='')=>{
   return e;
 };
 const sample=JSON.parse(get('record').textContent);
-const { rows, sheet, verified, packet }=sample;
+const { rows, sheet, verified, packet, omissions }=sample;
 const review=JSON.parse(packet);
 const changes=review.comparison.changes;
 const basename=file=>file.split('/').pop();
 const num = file => basename(file).match(/(\d+)\.png$/)[1];
 const label = n=>'screenshot'+n+'.png';
 const captions = [], targets = [];
-let focus=0, mode='before';
+const normalHint=get('hint').textContent;
+let focus=location.hash==='#omit'?1:0, mode=location.hash==='#omit'?'omit':'before';
 const settings={
   before:['3 misplaced','Every file is present.', 'Each caption points to a different screenshot than the reference. Applying the repair changes three URLs and keeps all five text links.'],
   fixed:['3 in place','Exact match with the published fix.', 'The proposal matches all 17,070 bytes of the later README. File names, captions and prose stay intact.'],
@@ -42,22 +43,35 @@ function connect(start,end,cls) {
 function show() {
   document.body.dataset.state=mode;
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
-  const fixed=mode==='fixed';
+  const omit=mode==='omit';
+  write('hint',omit?'Select a caption to take its line out of the repaired copy. All three PNG files stay on disk.':normalHint);
+  const fixed=mode==='fixed'||omit;
   const stale=mode==='stale';
   const map=rows.map(r=>rows.findIndex(x=>x.to===(fixed?r.to:r.from)));
-  const [count,outcome,summary]=settings[mode];
+  const gap=omissions[focus];
+  const [count,outcome,summary]=omit ? [
+    '1 line missing',gap.caption+' is missing.',
+    'Simulated deletion. The '+gap.retained+' remaining captions still match their images in order. Check with the editor before restoring this line.'
+  ] : settings[mode];
   write('count',count);write('outcome',outcome);write('summary',summary);
   routes.replaceChildren();
   for (const [i,row] of rows.entries()) {
     captions[i].setAttribute('aria-pressed',String(focus===i));
+    const absent=omit && focus===i;
+    captions[i].querySelector('small').textContent=absent?'LINE '+row.line+' OUT':'LINE '+row.line;
     const dest=rows[map[i]];
     const changed=stale && num(row.to)==='1';
     const target=targets[i];
-    target.className='node'+(i===map[focus]?' sel':'')+(fixed?' good':'')+(changed?' replaced':'');
-    target.replaceChildren(tag('span',label(num(row.to))),tag('small',changed?'BYTES CHANGED':row.expected.slice(0,12)+'…'));
-    captions[i].lastElementChild.textContent='Points to '+basename(dest.to)+
+    target.className='node'+(i===map[focus]?' sel':'')+(fixed&&!absent?' good':'')+(changed||absent?' replaced':'');
+    target.replaceChildren(tag('span',label(num(row.to))),tag('small',absent?'UNUSED':changed?'BYTES CHANGED':row.expected.slice(0,12)+'…'));
+    captions[i].lastElementChild.textContent=absent?'Reference removed. File still present.':'Points to '+basename(dest.to)+
       (stale&&num(dest.to)==='1'?', file changed':'');
     if (i!==focus) connect(i,map[i],'plain');
+  }
+  if (omit) {
+    write('where','Original line '+rows[focus].line+' · '+gap.decision+' required');
+    write('diff',basename(gap.path)+' is unreferenced');
+    return;
   }
   connect(focus,map[focus],'under');connect(focus,map[focus],'accent');
   const picked=rows[focus];
@@ -66,6 +80,7 @@ function show() {
 }
 for(const b of document.querySelectorAll('[data-mode]')) b.onclick=()=>{
   mode=b.dataset.mode;
+  if (mode==='omit') focus=1;
   if (mode==='stale') focus=rows.findIndex(r=>num(r.from)==='1');
   show();
 };

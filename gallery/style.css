@@ -68,6 +68,10 @@ label{display:block;font-weight:700}input{width:100%;max-width:500px;margin:7px 
 .file-actions{justify-content:flex-start}#clear{background:none;border-color:transparent;color:var(--ink);text-decoration:underline}
 #checks{padding-left:24px}#checks li{overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:20px 0 45px;font-size:14px;color:var(--gray)}
+[data-state=omit] #routes path{stroke:var(--deep);stroke-width:3}
+[data-state=omit] #targets .node.good{background:#e7f5ef;border-color:#6aa798}
+[data-state=omit] .node[aria-pressed=true]{outline:2px dashed var(--warn);outline-offset:2px}
+[data-state=omit] .node[aria-pressed=true]:after,[data-state=omit] #targets .replaced:after{display:none}
 @media(max-width:820px){
  .wrap{width:calc(100% - 42px)}.hero{margin-top:30px}.tools{padding:14px 19px;gap:9px}
  .verdict{grid-template-columns:1fr;gap:14px;padding:21px}
@@ -75,13 +79,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 45px;font-size:14px;color
  .labels,.map{margin-inline:19px;grid-template-columns:39% 22% 39%}.legend{padding-inline:19px}
  .fact{grid-template-columns:1fr;gap:16px;padding:34px 0}.fact h2{max-width:none}
 }
+@media(min-width:591px) and (max-width:700px){.modes{width:100%}.modes button{flex:1;padding:7px 4px}}
 @media(max-width:590px){
  :root{--row:91px}.wrap{width:calc(100% - 32px)}.hero{margin-top:26px;font-size:11px;letter-spacing:.04em}
  .bar{padding:16px 0;gap:9px;min-height:0}.bar nav{width:100%;justify-content:flex-start;gap:21px;font-size:14px}
  .brand{font-size:20px}.brand svg{width:29px}
  h1{font-size:clamp(32px,8.7vw,45px);letter-spacing:-.045em}.lead{font-size:16px}
  .demo{margin:22px -5px 0;border-radius:14px}.tools{padding:11px 10px}.tag{font-size:11px}
- .modes{display:grid;width:100%;grid-template-columns:.75fr 1fr 1.1fr;padding:3px;gap:2px}
+ .modes{display:grid;width:100%;grid-template-columns:1fr 1fr;padding:3px;gap:2px}
  .modes button{padding:5px 3px;font-size:14px;line-height:1.2}
  .labels,.map{margin-inline:11px;grid-template-columns:40% 18% 42%}.labels{font-size:11px;letter-spacing:.01em;margin-top:14px}
  .node{font-size:clamp(12px,3.4vw,14px);padding:7px 6px;overflow-wrap:anywhere;line-height:1.16;gap:6px}

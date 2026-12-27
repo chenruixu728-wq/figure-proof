@@ -21,6 +21,14 @@ The page reads Markdown and referenced picture bytes on this device. User images
 
 The workbench accepts 512 entries per selection, 256 KiB of Markdown per document, and up to 64 MiB of referenced images per document with a limit of 16 MiB per file. It cannot inspect symbolic links or prove that two selected copies came from independent sources. For release work, use the [CLI and handoff procedure](../README.md#review-another-guide) with an independently supplied pin.
 
+## When a gallery changes length
+
+For a shorter section, Figureproof can identify omitted references if each remaining picture matches a distinct approved caption and file digest in order. It never fills the gap. A different path to the same bytes is fine. A new picture, a reordered pair, changed bytes, unreadable files or an edited caption can leave the correspondence uncertain. Review the whole group in that case.
+
+The exported comparison keeps the original position in `slot` and the new position in `draftSlot` for each retained picture in an aligned group. The list of omitted references describes that section. A picture may still be on disk or appear elsewhere. The CLI uses the same explanation. Portable v1 review records keep the literal position checks so earlier readers can replay them.
+
+The [gallery tests](../test/gallery.test.mjs) cover all 205 nonempty shorter sequences drawn from five distinct figures without repetition. All 30 that keep their relative order identify the missing captions. The other 175 request group review. None offers a rewrite. These are constructed cases.
+
 ## What was verified
 
 The build mounts the V5 image over MCP, checks both saved bundles with the Knolo CLI, replays the searches and retrieves each card. It refuses to build if the sample source, plate records or image bytes disagree. See the [edition](../edition.json), [sheet verification](../pack/evidence/sheet.verify.json), [desk verification](../pack/evidence/desk.verify.json) and [how the records are checked](../lib/knolo.mjs).

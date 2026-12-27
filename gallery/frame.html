@@ -18,12 +18,13 @@
   <h1>Three screenshots load.<br>All three are misplaced.</h1>
   <p class="lead">The admin view appears beside a student caption. A check for missing files passes. Can a second editor recover the actual fix without seeing the corrected README?</p>
   <noscript>Open the project README for the offline command and both commit IDs. This diagram needs JavaScript.</noscript>
-  <section class="demo" aria-label="Screenshot comparison">
+  <section id="omit" class="demo" aria-label="Screenshot comparison">
     <nav class="tools" aria-label="Select an edition">
       <div class="modes" role="group" aria-label="Replay this example">
         <button data-mode="before" aria-pressed="true">Original</button>
         <button data-mode="fixed" aria-pressed="false">Apply repair</button>
         <button data-mode="stale" aria-pressed="false">Replace a file</button>
+        <button data-mode="omit" aria-pressed="false">Remove a line</button>
       </div>
       <div id="count" class="tag"></div>
     </nav>
@@ -33,7 +34,7 @@
       <svg viewBox="0 0 240 240" preserveAspectRatio="none" id="routes" aria-hidden="true"></svg>
       <div id="targets" class="items"></div>
     </div>
-    <div class="legend"><span>Follow a line to see which file the draft uses. Select a caption to inspect it.</span></div>
+    <div class="legend"><span id="hint">Follow a line to see which file the draft uses. Select a caption to inspect it.</span></div>
     <div class="verdict" role="status" aria-atomic="true"><div><h2 id="outcome"></h2><p id="summary"></p></div>
     <div class="edit"><span id="where"></span><code id="diff"></code></div></div>
   </section>
@@ -48,7 +49,7 @@
     <h2 id="checkTitle">What does each check cover?</h2>
     <details>
       <summary>1 &nbsp; Inspect both Knolo lookups</summary>
-      <p>The build mounted the pinned V5 pack in a fresh MCP process, verified both redacted receipts with the Knolo CLI and retrieved the matching objects. These are the recorded results. This browser does not run Knolo.</p>
+      <p>The downloadable review describes the original swap. The file change and the missing line are separate exercises. The build mounted the pinned V5 pack in a fresh MCP process, verified both redacted receipts with the Knolo CLI and retrieved the matching objects. These are the recorded results. This browser does not run Knolo.</p>
       <div id="evidence"></div>
       <button id="packet">Save the review (.json)</button>
       <p>With the project ZIP extracted and dependencies installed, <code>npm run gallery</code> repeats these lookups offline. A receipt verifies a query against an edition. It cannot establish that the editor chose the right edition.</p>

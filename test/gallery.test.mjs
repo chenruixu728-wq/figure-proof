@@ -4,12 +4,13 @@ import { join } from 'node:path';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { base, format, scratch, sha } from '../lib/common.mjs';
-import { compare, preview, rowsOf } from '../lib/compare.mjs';
+import { compare, comparePositions, preview, rowsOf } from '../lib/compare.mjs';
 import { parseGuide } from '../lib/read.mjs';
 import { permutations } from '../lib/permutations.mjs';
-import { readReview, inspectEvidence } from '../lib/handoff.mjs';
+import { decisionRecord, readReview, inspectEvidence } from '../lib/handoff.mjs';
 import { assess, localSheet, readGuide } from '../workbench/engine.mjs';
 import { input, recorded } from '../gallery/check.mjs';
+import { assess as inspectLocal, summary } from '../lib/report.mjs';
 
 const names=['a','b','c'], captions=['Desk', 'Inbox', 'Archive'];
 const bit = n=>'fig-'+n;
@@ -118,4 +119,111 @@ test('command accepts a review without the approved guide, refuses a wrong pin a
   assert.throws(()=>cli('--pin','a'.repeat(64),'--digest',input.digest),/independently approved/);
   assert.throws(()=>cli(...options,'--save','preview.md'),/evidence FILE/);
   assert.equal(sha(readFileSync(input.file)),input.digest);
+});
+
+
+test('only ordered subsets explain missing captions, in both engines',async()=>{
+  const ids=['a','b','c','d','e'];
+  const pictures=new Map(ids.map(n=>[n+'.png',new Blob([bit(n)])]));
+  const guide=order=>['# Manual','## Gallery',...order.map(n=>'![Entry '+n+']('+n+'.png)'),'', '[Info](a.png)'].join('\r\n');
+  const full=guide(ids);
+  const expected=rowsOf(parse(full));
+  const ref=localSheet(await readGuide(full,pictures));
+  let ordered=0, mixed=0;
+  for (let mask=1;mask<31;mask++) {
+    const subset=ids.filter((n,i)=>mask & (1<<i));
+    const missing=ids.filter(n=>!subset.includes(n));
+    for (const order of permutations(subset)) {
+      const source=guide(order), r=compare(parse(source),expected);
+      const browser=await assess(ref,await readGuide(source,pictures));
+      assert.deepEqual(browser.report,r);
+      assert.equal(r.decision,'review');
+      assert.deepEqual(r.edits,[]);
+      assert.equal(browser.proposal,null);
+      if (order.join('')===subset.join('')) {
+        assert.deepEqual(r.issues.map(i=>i.alt),missing.map(n=>'Entry '+n));
+        assert.deepEqual(r.issues.map(i=>i.url),missing.map(n=>n+'.png'));
+        assert.deepEqual(r.findings.map(row=>row.slot),subset.map(n=>expected[ids.indexOf(n)].slot));
+        assert(r.findings.every(row=>row.flags.length===0 && row.draftSlot && row.expected===row.observed));
+        assert.equal(r.galleries[0].retained,subset.length);
+        ordered++;
+      } else {
+        assert(!r.galleries);
+        assert(r.findings.every(row=>row.flags.includes('check-position')));
+        assert.deepEqual(r.issues.map(i=>i.issue),['gallery-size']);
+        assert.deepEqual([r.issues[0].approved,r.issues[0].submitted],[5,order.length]);
+        mixed++;
+      }
+    }
+  }
+  assert.deepEqual([ordered,mixed],[30,175]);
+});
+
+test('filenames may change but a changed caption, unread file or ambiguous pair prevents alignment',()=>{
+  const short=md().replace('![Inbox](b.png)','');
+  const renamed=short.replace('a.png','also-a.png');
+  assert.deepEqual(compare(parse(renamed),plates).issues.map(x=>x.alt),['Inbox']);
+  const mixed=[
+    [parse(short.replace('Desk','DESK')),plates],
+    [parse(short.replace('c.png','b.png')),plates],
+    [parse(short.replace('## Setup','## Installation')),plates],
+    [parseGuide(short,u=>u==='a.png'?{issue:'missing'}:fake(u)),plates],
+    [parse(short.replace('c.png','a.png')),rowsOf(parse(md(['a','b','a'])))],
+    [parse(short+'\n<img src="b.png">'),plates],
+    [parse(short+'\n## Setup\n'),plates],
+  ];
+  for (const [draft,approved] of mixed) {
+    const r=compare(draft,approved);
+    assert(!r.galleries);
+    assert.deepEqual(r.edits,[]);
+    assert.equal(r.decision,'review');
+  }
+});
+
+test('two shorter galleries can move independently without assigning an extra heading',()=>{
+  const images=names=>names.map(n=>'!['+n+']('+n+'.png)\n').join('');
+  const original='## First\n'+images(['a','b','c'])+'## Second\n'+images(['d','e']);
+  const draft='## Second\n'+images(['e'])+'## First\n'+images(['a','c'])+'## New\n'+images(['b']);
+  const report=compare(parse(draft),rowsOf(parse(original)));
+  assert.equal(report.decision,'review');
+  assert.deepEqual(report.galleries.map(g=>g.heading),['First','Second']);
+  assert.deepEqual(report.issues.map(i=>i.alt),['b','d']);
+  assert.deepEqual(report.findings.at(-1).flags,['unexpected']);
+  assert.equal(report.galleries[0].missing[0],'First [figure 2/3]');
+});
+
+test('the local explanation preserves the exact v1 handoff and original binding IDs',t=>{
+  const dir=scratch();t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const file=join(dir,'copy.md');
+  const draft=md().replace('![Inbox](b.png)','');
+  writeFileSync(file,draft);
+  for(const n of names)writeFileSync(join(dir,n+'.png'),bit(n));
+  const sheet={plates:plates.map((p,i)=>({...p,objectId:'binding-'+i})),
+    guides:{review:{objectId:'review',title:'Review',note:'Check the source.'}}};
+  const {report,copy,positions}=inspectLocal(file,sheet);
+  assert.equal(copy,undefined);
+  assert.deepEqual(report.findings.map(f=>f.bindingId),['binding-0','binding-2']);
+  assert.equal(report.issues.length,1);
+  assert.match(summary(report),/2 of 3 pictures/);
+  assert.match(summary(report),/Inbox/);
+  const literal=comparePositions(parse(draft),plates);
+  literal.guidance=sheet.guides.review;
+  for(const r of literal.findings)r.bindingId=null;
+  assert.equal(literal.issues.length,3);
+  assert.deepEqual(decisionRecord(positions),decisionRecord(literal));
+  assert(!JSON.stringify(decisionRecord(positions)).includes('Inbox'));
+});
+
+test('a gallery count warning keeps independent file problems visible',()=>{
+  const shorter=md().replace('![Inbox](b.png)','');
+  const draft=parseGuide(shorter,u=>u==='a.png'?{issue:'missing'}:fake(u));
+  const report=compare(draft,plates);
+  assert.equal(report.decision,'review');
+  assert(!report.galleries);
+  assert.deepEqual(report.issues,[{issue:'gallery-size',slot:'Setup',line:4,approved:3,submitted:2}]);
+  assert.deepEqual(report.findings[0].flags,['check-position','missing']);
+  assert.deepEqual(report.findings[1].flags,['check-position']);
+  const extra=compare(parse(md()+'![Extra](d.png)\n'),plates);
+  assert.deepEqual(extra.issues,[{issue:'gallery-size',slot:'Setup',line:4,approved:3,submitted:4}]);
+  assert.deepEqual(extra.edits,[]);
 });

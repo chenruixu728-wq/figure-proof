@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { base, json, sha, scratch } from '../lib/common.mjs';
 import { inspectEvidence, readReview, verifyReview } from '../lib/handoff.mjs';
-import { loadGuide } from '../lib/read.mjs';
+import { compare } from '../lib/compare.mjs';
+import { parseGuide, loadGuide } from '../lib/read.mjs';
 
 const here = join(base, 'gallery');
 const verified = json(join(here, 'verified.json'));
@@ -49,7 +50,31 @@ export async function recorded() {
     assert.equal(edit.toSha256, sha(p.url));
     return { line, alt:p.alt, from:names[i], to:p.url, observed, expected, binding };
   });
-  return { history, rows, verified, sheet };
+  // These omissions are exercises on the approved cards, separate from the
+  // original review. The opt-in replay below also uses the real file bytes.
+  const {plates}=sheet;
+  const heading=plates[0].slot.replace(/ \[figure 1\/3\]$/, '');
+  const omissions=plates.map((_,n)=>{
+    const text=['## '+heading, ...plates.filter((p,i)=>i!==n).map(p=>'!['+p.alt+']('+p.url+')')].join('\n');
+    const guide=parseGuide(text,url=>({sha256:plates.find(p=>p.url===url).sha256}));
+    return dropped(guide,plates,n);
+  });
+  return { history, rows, verified, sheet, omissions };
+}
+
+function dropped(guide,plates,n) {
+  const r=compare(guide,plates);
+  assert.equal(r.decision,'review');
+  assert.deepEqual(r.edits,[]);
+  assert.equal(r.readable,2);
+  assert.equal(r.issues.length,1);
+  const item=r.issues[0];
+  assert.equal(item.issue,'omitted');
+  assert.equal(item.slot,plates[n].slot);
+  assert.equal(item.alt,plates[n].alt);
+  assert.equal(item.url,plates[n].url);
+  assert(r.findings.every(f=>!f.flags.length && f.observed===f.expected));
+  return {caption:item.alt, path:item.url, retained:r.readable, decision:r.decision};
 }
 
 // Only the opt-in public check needs a network. All five paths, object IDs
@@ -97,7 +122,7 @@ async function publicFile(rev, file, expected) {
 export async function replay(get) {
   const dir = scratch();
   try {
-    const { rows } = await recorded();
+    const { rows, sheet, omissions } = await recorded();
     const name = 'README.md', candidate = join(dir, name);
     const proposal = join(dir, 'proposal.md');
     mkdirSync(join(dir, 'screenshots'));
@@ -126,11 +151,18 @@ export async function replay(get) {
     const old = before.source.split('\n'), revised = after.source.split('\n');
     assert.equal(old.length, revised.length);
     assert.deepEqual(old.flatMap((s,i) => s === revised[i] ? [] : [i+1]), v.changes);
+    // Remove each image reference from a separate local copy. The file
+    // remains in the folder. No shortened gallery can produce a repair.
+    for (const [i,row] of rows.entries()) {
+      const shorter = join(dir, 'shorter-' + i + '.md');
+      writeFileSync(shorter, revised.filter((_,n)=>n+1!==row.line).join('\n'), {flag:'wx'});
+      assert.deepEqual(dropped(loadGuide(shorter),sheet.plates,i),omissions[i]);
+    }
     // Negative control in an isolated temporary copy. A matching filename
     // and authentic receipts must not clear locally changed image bytes.
     writeFileSync(join(dir, names[0]), readFileSync(join(dir, names[1])));
     await assert.rejects(verifyReview(args), /local assets or the recorded decision differ/);
-    return { changes:r.changes, links:r.preserved.links, bytes:corrected.length, stale:'refused' };
+    return { changes:r.changes, links:r.preserved.links, bytes:corrected.length, omissions:omissions.length, stale:'refused' };
   } finally {
     rmSync(dir, {recursive:true,force:true});
   }
@@ -138,9 +170,10 @@ export async function replay(get) {
 
 async function main(args) {
   if (!args.length) {
-    const { sheet, rows } = await recorded();
+    const { sheet, rows, omissions } = await recorded();
     console.log('Verified two CLI receipts and their live MCP lookups. Mounted', sheet.plates.length, 'bindings.');
     for (const r of rows) console.log('Recorded L' + r.line, r.from, '->', r.to);
+    console.log('Simulated deletions checked on approved cards:', omissions.length);
     console.log('Evidence only. To test the actual files run npm run gallery -- --public or use --local BEFORE_DIR AFTER_DIR.');
     return;
   }
